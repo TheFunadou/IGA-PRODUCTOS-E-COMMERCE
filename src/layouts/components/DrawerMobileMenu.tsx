@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../modules/auth/states/authStore";
 import {
-    FaBox, FaCertificate, FaCodeBranch, FaMap, FaPhone, FaShop, FaStar, FaUser,
+    FaBox, FaCertificate, FaMap, FaPhone, FaShop, FaStar, FaUser,
     FaShieldHalved, FaFileContract, FaCircleQuestion, FaFacebook, FaWhatsapp, FaBuilding, FaMapLocationDot, FaInstagram, FaXTwitter
 } from "react-icons/fa6";
 // Preserve FaShop for rollback
@@ -118,8 +118,7 @@ const DrawerMobileMenu = ({ isOpen, onClose, onLogout }: Props) => {
                                     <ul className="ml-5 border-l-2 border-base-200 mt-2 mb-2 gap-1 font-semibold text-sm">
                                         <li><a onClick={() => handleNav("/acerca-de-iga")}><FaInfoCircle className="text-xs opacity-50" /> Acerca de IGA</a></li>
                                         <li><a onClick={() => handleNav("/certificaciones")}><FaCertificate className="text-xs opacity-50" /> Certificaciones</a></li>
-                                        <li><a onClick={() => handleNav("/cobertura")}><FaMapLocationDot className="text-xs opacity-50" /> Cobertura</a></li>
-                                        <li><a onClick={() => handleNav("/distribuidores")}><FaCodeBranch className="text-xs opacity-50" /> Distribuidores</a></li>
+                                        <li><a onClick={() => handleNav("/cobertura")}><FaMapLocationDot className="text-xs opacity-50" /> Cobertura y Distribuidores</a></li>
                                     </ul>
                                 </details>
                             </li>

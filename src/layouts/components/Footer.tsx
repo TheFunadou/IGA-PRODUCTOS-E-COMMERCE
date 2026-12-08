@@ -36,7 +36,7 @@ const Footer = () => {
                             <ul className="flex flex-col gap-3 text-sm font-medium opacity-70 [&_a:hover]:opacity-100 [&_a]:transition-opacity">
                                 <li><Link to={"/acerca-de-iga"}>Acerca de Nosotros</Link></li>
                                 <li><Link to={"/contacto"}>Contacto</Link></li>
-                                <li><Link to={"/distribuidores"}>Distribuidores</Link></li>
+                                <li><Link to={"/cobertura"}>Cobertura y Distribuidores</Link></li>
                             </ul>
                         </div>
 
