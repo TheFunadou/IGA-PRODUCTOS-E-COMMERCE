@@ -1,126 +1,155 @@
-import Header2 from "../../../assets/headers/HEADER2.webp";
-import CoverageImg from "../../../assets/coverage/coverage.webp";
-import { MdOpenInNew } from "react-icons/md";
+import { useState } from "react";
+import { MdEmail, MdOpenInNew } from "react-icons/md";
 import { HiGlobeAlt } from "react-icons/hi2";
 import { IoLocationSharp } from "react-icons/io5";
-import { FaBoxOpen, FaHandshake, FaIndustry } from "react-icons/fa6";
-import { HomeSection, PageHero, SectionHeading, HeroPill, StampBadge } from "./shared";
-import { useThemeStore } from "../../../layouts/states/themeStore";
-import clsx from "clsx";
+import { FaHandshake, FaShieldHalved } from "react-icons/fa6";
+import { HomeSection, SectionHeading, StampBadge } from "./shared";
+import CoverageHero from "../components/coverage/CoverageHero";
+import CoverageMapExplorer from "../components/coverage/CoverageMapExplorer";
+import CoverageLegend from "../components/coverage/CoverageLegend";
+import CoverageTrustBadges from "../components/coverage/CoverageTrustBadges";
+import PartnersCarousel from "../components/PartnersCarousel";
+import { TOTAL_COVERED_STATES } from "../data/coverageZones";
 
-const coverageStats = [
-    { label: "Estados con cobertura", value: "32", icon: <IoLocationSharp /> },
-    { label: "Países de exportación", value: "5+", icon: <HiGlobeAlt /> },
-    { label: "Productos distribuidos", value: "100+", icon: <FaBoxOpen /> },
-    { label: "Distribuidores activos", value: "200+", icon: <FaHandshake /> },
+const DISTRIBUTORS_EMAIL = "atencionacliente@igaproductos.com";
+
+const presenceBadges = [
+    { label: "Cobertura nacional", detail: "De costa a costa", icon: IoLocationSharp },
+    { label: "Proyección internacional", detail: "Más allá de México", icon: HiGlobeAlt },
+    { label: "Calidad certificada", detail: "ISO 9001:2015", icon: FaShieldHalved },
+    { label: "Red de distribuidores", detail: "Alianzas de confianza", icon: FaHandshake },
+];
+
+// Clases literales: Tailwind no detecta delays construidos por interpolación.
+const badgeDelays = [
+    "animate-delay-100",
+    "animate-delay-200",
+    "animate-delay-300",
+    "animate-delay-400",
 ];
 
 const Coverage = () => {
-    document.title = "Iga Productos | Cobertura";
-    const { theme } = useThemeStore();
+    document.title = "Iga Productos | Cobertura y Distribuidores";
+    const [activeZoneId, setActiveZoneId] = useState<string | null>(null);
 
     return (
-        <div className="px-3 sm:px-5 lg:px-8 pt-4 sm:pt-6 pb-16 sm:pb-24 animate-fade-in-up flex flex-col">
-            <PageHero
-                image={Header2}
-                overlayClassName="absolute inset-0 bg-blue-950/85"
-                eyebrow="Iga Productos"
-                title="Cobertura"
-                paragraphs={
-                    <>
-                        <p>
-                            Plásticos del Golfo-Sur, S.A. de C.V. es una empresa
-                            100% mexicana, certificada bajo la norma ISO
-                            9001:2015; especializada en la producción,
-                            comercialización y distribución de lentes,
-                            barboquejos y cascos de seguridad industrial.
-                        </p>
-                        <p>
-                            Contamos con presencia nacional e internacional,
-                            llegando a distribuidores y clientes en toda la
-                            república y más allá de nuestras fronteras.
-                        </p>
-                    </>
-                }
-                badges={
-                    <>
-                        <HeroPill icon={<IoLocationSharp className="text-sm" />}>
-                            Cobertura nacional
-                        </HeroPill>
-                        <HeroPill icon={<HiGlobeAlt className="text-sm text-primary" />}>
-                            Presencia internacional
-                        </HeroPill>
-                        <HeroPill icon={<FaIndustry className="text-sm" />}>
-                            ISO 9001:2015
-                        </HeroPill>
-                    </>
-                }
-            />
+        <>
+            <CoverageHero />
 
-            <HomeSection>
-                <SectionHeading
-                    title="Nuestra presencia"
-                    subtitle="Alcance nacional e internacional con distribuidores en toda la república"
-                    icon={HiGlobeAlt}
-                />
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    {coverageStats.map((stat) => (
-                        <div
-                            key={stat.label}
-                            className="bg-base-100 border border-base-200 rounded-2xl px-4 py-6 flex flex-col items-center gap-3 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-300"
-                        >
-                            <span className="bg-primary/10 text-primary p-3 rounded-xl text-2xl">
-                                {stat.icon}
-                            </span>
-                            <p className={clsx("font-black text-3xl sm:text-4xl leading-none", theme === "dark" ? "text-base-content" : "text-blue-950")}>
-                                {stat.value}
-                            </p>
-                            <p className="text-xs sm:text-sm leading-snug text-base-content/60">
-                                {stat.label}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            </HomeSection>
-
-            <HomeSection tinted>
-                <SectionHeading
-                    title="Cobertura nacional e internacional"
-                    subtitle="Únete a nuestra red de distribuidores en México y el mundo"
-                    icon={IoLocationSharp}
-                />
-                <figure className="rounded-2xl overflow-hidden shadow-sm border border-base-200 bg-base-100">
-                    <img
-                        src={CoverageImg}
-                        alt="Zonas de cobertura nacional e internacional de Iga Productos"
-                        loading="lazy"
-                        className="w-full h-auto"
+            <div className="px-3 sm:px-5 lg:px-8 pb-16 sm:pb-24 animate-fade-in-up flex flex-col">
+                <HomeSection>
+                    <SectionHeading
+                        title="Nuestra presencia"
+                        subtitle="Alcance nacional e internacional con distribuidores en toda la república"
+                        icon={HiGlobeAlt}
                     />
-                </figure>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        {presenceBadges.map(({ label, detail, icon: Icon }, index) => (
+                            <div
+                                key={label}
+                                className={`animate-fade-in-up ${badgeDelays[index]} flex flex-col items-center gap-2 rounded-2xl border border-base-200 bg-base-100 px-3 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md`}
+                            >
+                                <span className="grid size-11 place-items-center rounded-full border border-dashed border-primary/40 bg-primary/10 text-primary">
+                                    <Icon className="text-xl" aria-hidden="true" />
+                                </span>
+                                <p className="font-staatliches text-lg sm:text-xl leading-tight text-base-content">
+                                    {label}
+                                </p>
+                                <p className="text-xs text-base-content/55">{detail}</p>
+                            </div>
+                        ))}
+                    </div>
+                </HomeSection>
 
-                <div className="mt-8 bg-blue-950 rounded-3xl px-6 sm:px-10 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-md">
-                    <div className="flex items-center gap-5 min-w-0">
-                        <StampBadge icon={FaHandshake} className="text-white" />
-                        <div className="min-w-0">
-                            <p className="font-black text-lg sm:text-xl text-white leading-snug">
-                                ¿Quieres ser distribuidor?
+                <HomeSection tinted>
+                    <SectionHeading
+                        title="Cobertura Nacional"
+                        subtitle="Conoce la zona que te corresponde y a nuestros distribuidores"
+                        icon={IoLocationSharp}
+                    />
+                    <div className="w-full rounded-2xl shadow-sm border border-base-200 bg-base-100 p-2 sm:p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+                            <p className="flex items-center gap-2 text-xs sm:text-sm text-base-content/60">
+                                <IoLocationSharp className="text-primary shrink-0" aria-hidden="true" />
+                                Selecciona una zona del mapa para ver sus distribuidores
                             </p>
-                            <p className="text-white/70 text-sm sm:text-base mt-0.5">
-                                Expande tu negocio con nuestros productos
-                                certificados. Contáctanos y únete a nuestra red.
+                            <p className="text-[10px] font-semibold uppercase tracking-widest text-base-content/45">
+                                {TOTAL_COVERED_STATES} estados · 8 zonas
                             </p>
                         </div>
+                        <CoverageMapExplorer
+                            activeZoneId={activeZoneId}
+                            onActiveZoneChange={setActiveZoneId}
+                        />
+                        <CoverageLegend
+                            activeZoneId={activeZoneId}
+                            onSelectZone={setActiveZoneId}
+                        />
+                        <CoverageTrustBadges />
                     </div>
-                    <a
-                        href="/contacto"
-                        className="btn btn-primary btn-lg w-full sm:w-auto shrink-0 rounded-xl gap-2"
-                    >
-                        <MdOpenInNew className="text-lg" />
-                        Contáctanos
-                    </a>
-                </div>
-            </HomeSection>
-        </div>
+
+                    <div className="mt-8 bg-blue-950 rounded-3xl px-6 sm:px-10 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-md">
+                        <div className="flex items-center gap-5 min-w-0">
+                            <StampBadge icon={FaHandshake} className="text-white" />
+                            <div className="min-w-0">
+                                <p className="font-black text-lg sm:text-xl text-white leading-snug">
+                                    ¿Quieres ser distribuidor?
+                                </p>
+                                <p className="text-white/70 text-sm sm:text-base mt-0.5">
+                                    Expande tu negocio con nuestros productos
+                                    certificados. Contáctanos y únete a nuestra red.
+                                </p>
+                            </div>
+                        </div>
+                        <a
+                            href="/contacto"
+                            className="btn btn-primary btn-lg w-full sm:w-auto shrink-0 rounded-xl gap-2"
+                        >
+                            <MdOpenInNew className="text-lg" />
+                            Contáctanos
+                        </a>
+                    </div>
+                </HomeSection>
+
+                <HomeSection>
+                    <SectionHeading
+                        title="Nuestra red de socios"
+                        subtitle="Conoce a los distribuidores que llevan nuestros productos por todo el país"
+                        icon={FaHandshake}
+                    />
+                    <div className="animate-fade-in-up rounded-2xl border border-base-200 bg-base-100 px-3 sm:px-6 py-6 sm:py-8">
+                        <PartnersCarousel />
+                    </div>
+                </HomeSection>
+
+                <HomeSection tinted>
+                    <div className="bg-blue-950 rounded-3xl px-6 sm:px-12 py-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-md">
+                        <div className="flex items-center gap-5 min-w-0">
+                            <StampBadge icon={MdEmail} className="text-white" />
+                            <div className="min-w-0">
+                                <p className="font-black text-xl sm:text-2xl text-white leading-snug">
+                                    Contáctanos
+                                </p>
+                                <p className="text-white/70 text-sm sm:text-base mt-1 max-w-md">
+                                    Escríbenos para unirte a la red de distribuidores
+                                    autorizados de Iga Productos.
+                                </p>
+                                <p className="text-blue-100 font-semibold text-sm sm:text-base break-all mt-2">
+                                    {DISTRIBUTORS_EMAIL}
+                                </p>
+                            </div>
+                        </div>
+                        <a
+                            href={`mailto:${DISTRIBUTORS_EMAIL}`}
+                            className="btn btn-lg w-full sm:w-auto shrink-0 rounded-xl border-0 bg-white text-blue-950 hover:bg-blue-100 gap-2"
+                        >
+                            <MdEmail className="text-lg" />
+                            Enviar correo
+                        </a>
+                    </div>
+                </HomeSection>
+            </div>
+        </>
     );
 };
 

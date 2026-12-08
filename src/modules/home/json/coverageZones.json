@@ -1,0 +1,284 @@
+{
+    "zones": [
+        {
+            "zoneId": "noroeste",
+            "name": "Z01 Zona Noroeste",
+            "color": "sky",
+            "states": [
+                {
+                    "id": "MX-BCN",
+                    "name": "Baja California"
+                },
+                {
+                    "id": "MX-BCS",
+                    "name": "Baja California Sur"
+                },
+                {
+                    "id": "MX-SON",
+                    "name": "Sonora"
+                },
+                {
+                    "id": "MX-SIN",
+                    "name": "Sinaloa"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "noroeste",
+                    "distributorName": "EJEMPLO — Distribuidora del Pacífico",
+                    "state": "Baja California",
+                    "city": "Tijuana",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "norte",
+            "name": "Z02 Zona Norte",
+            "color": "purple",
+            "states": [
+                {
+                    "id": "MX-CHH",
+                    "name": "Chihuahua"
+                },
+                {
+                    "id": "MX-DUR",
+                    "name": "Durango"
+                },
+                {
+                    "id": "MX-ZAC",
+                    "name": "Zacatecas"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "norte",
+                    "distributorName": "EJEMPLO — Seguridad Industrial del Norte",
+                    "state": "Chihuahua",
+                    "city": "Ciudad Juárez",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "noreste",
+            "name": "Z03 Zona Noreste",
+            "color": "orange",
+            "states": [
+                {
+                    "id": "MX-NEL",
+                    "name": "Nuevo León"
+                },
+                {
+                    "id": "MX-COA",
+                    "name": "Coahuila"
+                },
+                {
+                    "id": "MX-TAM",
+                    "name": "Tamaulipas"
+                },
+                {
+                    "id": "MX-SLP",
+                    "name": "San Luis Potosí"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "EJEMPLO — Proveedora Industrial Noreste",
+                    "state": "Nuevo León",
+                    "city": "Monterrey",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "bajio-occidente",
+            "name": "Z04 Zona Bajío-Occidente",
+            "color": "grass",
+            "states": [
+                {
+                    "id": "MX-JAL",
+                    "name": "Jalisco"
+                },
+                {
+                    "id": "MX-COL",
+                    "name": "Colima"
+                },
+                {
+                    "id": "MX-MIC",
+                    "name": "Michoacán"
+                },
+                {
+                    "id": "MX-NAY",
+                    "name": "Nayarit"
+                },
+                {
+                    "id": "MX-GUA",
+                    "name": "Guanajuato"
+                },
+                {
+                    "id": "MX-QUE",
+                    "name": "Querétaro"
+                },
+                {
+                    "id": "MX-AGU",
+                    "name": "Aguascalientes"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "bajio-occidente",
+                    "distributorName": "EJEMPLO — Equipos de Protección Bajío",
+                    "state": "Jalisco",
+                    "city": "Guadalajara",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                },
+                {
+                    "zoneId": "bajio-occidente",
+                    "distributorName": "EJEMPLO — Seguridad Querétaro",
+                    "state": "Querétaro",
+                    "city": "Querétaro",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "centro",
+            "name": "Z05 Zona Centro",
+            "color": "navy",
+            "states": [
+                {
+                    "id": "MX-DIF",
+                    "name": "Ciudad de México"
+                },
+                {
+                    "id": "MX-MEX",
+                    "name": "Estado de México"
+                },
+                {
+                    "id": "MX-HID",
+                    "name": "Hidalgo"
+                },
+                {
+                    "id": "MX-MOR",
+                    "name": "Morelos"
+                },
+                {
+                    "id": "MX-PUE",
+                    "name": "Puebla"
+                },
+                {
+                    "id": "MX-TLA",
+                    "name": "Tlaxcala"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "centro",
+                    "distributorName": "EJEMPLO — Industrial Metropolitana",
+                    "state": "Ciudad de México",
+                    "city": "Ciudad de México",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "EJEMPLO — Protectores del Centro",
+                    "state": "Puebla",
+                    "city": "Puebla",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "golfo",
+            "name": "Z06 Zona Golfo",
+            "color": "green",
+            "states": [
+                {
+                    "id": "MX-VER",
+                    "name": "Veracruz"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "golfo",
+                    "distributorName": "EJEMPLO — Distribuidora Golfo",
+                    "state": "Veracruz",
+                    "city": "Veracruz",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "sur-pacifico",
+            "name": "Z07 Zona Sur-Pacífico",
+            "color": "wine",
+            "states": [
+                {
+                    "id": "MX-GRO",
+                    "name": "Guerrero"
+                },
+                {
+                    "id": "MX-OAX",
+                    "name": "Oaxaca"
+                },
+                {
+                    "id": "MX-CHP",
+                    "name": "Chiapas"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "sur-pacifico",
+                    "distributorName": "EJEMPLO — Seguridad Sur",
+                    "state": "Oaxaca",
+                    "city": "Oaxaca de Juárez",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        },
+        {
+            "zoneId": "peninsula",
+            "name": "Z08 Zona Península",
+            "color": "yellow",
+            "states": [
+                {
+                    "id": "MX-CAM",
+                    "name": "Campeche"
+                },
+                {
+                    "id": "MX-YUC",
+                    "name": "Yucatán"
+                },
+                {
+                    "id": "MX-ROO",
+                    "name": "Quintana Roo"
+                },
+                {
+                    "id": "MX-TAB",
+                    "name": "Tabasco"
+                }
+            ],
+            "distributors": [
+                {
+                    "zoneId": "peninsula",
+                    "distributorName": "EJEMPLO — Distribuidora Peninsular",
+                    "state": "Yucatán",
+                    "city": "Mérida",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://ejemplo.com"
+                }
+            ]
+        }
+    ]
+}

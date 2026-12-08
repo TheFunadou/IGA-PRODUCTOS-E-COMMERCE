@@ -59,7 +59,6 @@ const CustomerPersonalInfo = lazy(() => import("./modules/customers/design/Custo
 const AboutIGA = lazy(() => import("./modules/home/design/AboutIGA"))
 const Certifications = lazy(() => import("./modules/home/design/Certifications"))
 const Coverage = lazy(() => import("./modules/home/design/Coverage"))
-const Distributors = lazy(() => import("./modules/home/design/Distributors"))
 const Contact = lazy(() => import("./modules/home/design/Contact"))
 const FrecuentQuestions = lazy(() => import("./modules/home/design/FrecuentQuestions"))
 const PrivacyPolicy = lazy(() => import("./modules/policies/PrivacyPolicy"))
@@ -202,7 +201,7 @@ const router = createBrowserRouter([
                     { path: "/certificaciones", element: <Certifications /> },
                     { path: "/cobertura", element: <Coverage /> },
                     { path: "/contacto", element: <Contact /> },
-                    { path: "/distribuidores", element: <Distributors /> },
+                    { path: "/distribuidores", element: <Navigate to="/cobertura" replace /> },
                     { path: "/preguntas-frecuentes", element: <FrecuentQuestions /> },
 
                     // Policies

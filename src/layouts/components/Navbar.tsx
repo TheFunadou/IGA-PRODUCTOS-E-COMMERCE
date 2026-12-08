@@ -148,9 +148,8 @@ const Navbar = ({ onOpenMobileMenu, onLogout, logoutLoading }: MainNavbarProps) 
                     </div> */}
                     <Link to="/acerca-de-iga" className="hover:text-white/70 transition-colors">Acerca de IGA</Link>
                     <Link to="/certificaciones" className="hover:text-white/70 transition-colors">Cumplimientos normativos</Link>
-                    <Link to="/cobertura" className="hover:text-white/70 transition-colors">Cobertura</Link>
+                    <Link to="/cobertura" className="hover:text-white/70 transition-colors">Cobertura y Distribuidores</Link>
                     <Link to="/contacto" className="hover:text-white/70 transition-colors">Contacto</Link>
-                    <Link to="/distribuidores" className="hover:text-white/70 transition-colors">Distribuidores</Link>
                 </div>
                 <a href="tel:9222158300" target="_blank" rel="noreferrer" className="text-white/60 hover:text-white text-xs transition-colors whitespace-nowrap">
                     ¿Tienes dudas? Llámanos al 921 215 8300 | 01
