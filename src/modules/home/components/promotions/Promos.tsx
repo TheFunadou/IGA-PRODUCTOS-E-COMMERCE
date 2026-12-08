@@ -28,7 +28,7 @@ const PromosSkeleton = () => (
         {[0, 1, 2].map((index) => (
             <div
                 key={index}
-                className="aspect-[5/8] w-[74vw] max-w-[17rem] shrink-0 animate-pulse rounded-2xl bg-base-300/70 sm:w-[15.5rem] lg:w-[16.5rem]"
+                className="aspect-[5/8] w-[300px] max-w-full shrink-0 animate-pulse rounded-2xl bg-base-300/70"
             />
         ))}
     </div>

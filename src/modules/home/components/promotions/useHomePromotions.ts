@@ -17,9 +17,13 @@ const loadHomePromotions = async (): Promise<HomePromotionsState> => {
         const content = normalizePromosContent(response.items);
 
         // Versión 0 = nunca se publicó. Mostramos el respaldo local para que
-        // la home no arranque vacía. Si ya hay versión y no hay tarjetas, el
-        // carrusel fue apagado desde el panel y se respeta.
-        if (response.version === 0 && content.length === 0) {
+        // la home no arranque vacía. Si el carrusel está apagado o ya tiene
+        // versión sin tarjetas, la sección se oculta y se respeta.
+        if (
+            response.version === 0 &&
+            content.length === 0 &&
+            response.isEnabled !== false
+        ) {
             return {
                 content: normalizePromosContent(HOME_PROMOS_SEED),
                 source: "seed",

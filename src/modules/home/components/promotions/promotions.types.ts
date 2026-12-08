@@ -90,6 +90,8 @@ export type PromotionsPublicResponse = {
     key: string;
     version: number;
     publishedAt: string | null;
+    /** Apagado desde el panel: la home oculta la sección aunque haya versión. */
+    isEnabled?: boolean;
     items: PromoItem[];
 };
 

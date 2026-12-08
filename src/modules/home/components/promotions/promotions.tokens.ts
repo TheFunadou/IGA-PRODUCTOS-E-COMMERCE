@@ -40,14 +40,13 @@ export const PROMO_GAP_PX: Record<PromoGap, number> = {
 };
 
 /**
- * Un carrusel usa una sola orientación: si se mezclan, la fila adopta la
- * altura de la tarjeta más alta. El admin agrupa por orientación.
+ * Tamaños de diseño: vertical 300×480 (5:8) y horizontal 768×480 (8:5).
+ * En pantallas angostas la tarjeta se encoge manteniendo la proporción para
+ * no desbordar el carrusel.
  */
 export const PROMO_VIEW_CLASS: Record<PromoView, string> = {
-    vertical:
-        "w-[74vw] max-w-[17rem] shrink-0 snap-start aspect-[5/8] sm:w-[15.5rem] lg:w-[16.5rem]",
-    horizontal:
-        "w-[86vw] max-w-[30rem] shrink-0 snap-start aspect-[8/5] sm:w-[27rem]",
+    vertical: "w-[300px] max-w-full shrink-0 snap-start aspect-[5/8]",
+    horizontal: "w-[768px] max-w-full shrink-0 snap-start aspect-[8/5]",
 };
 
 export const PROMO_CARD_BASE =

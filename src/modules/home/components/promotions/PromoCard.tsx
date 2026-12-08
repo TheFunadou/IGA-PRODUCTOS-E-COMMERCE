@@ -1,6 +1,7 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
+import { ArrowRight } from "lucide-react";
 import type {
     PromoAction,
     PromoItem,
@@ -99,6 +100,11 @@ const ACTION_LAYER_CLASS = clsx(
     PROMO_FOCUS
 );
 
+const CTA_CLASS = clsx(
+    "pointer-events-auto inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-sm transition hover:bg-white/25",
+    PROMO_FOCUS
+);
+
 const TEXT_POSITION_JUSTIFY: Record<PromoTextPosition, string> = {
     top: "justify-start",
     center: "justify-center",
@@ -133,12 +139,14 @@ export const PromoCard = ({
     const hasVideo = media?.kind === "video";
     const hasMedia = Boolean(media);
     const Renderer = item.renderer ? renderers?.[item.renderer.id] : undefined;
-    const showActionButton =
-        content.showActionButton === true &&
-        Boolean(action) &&
-        action?.type !== "none";
     const actionButtonLabel =
         content.actionButtonLabel?.trim() || "Ver más";
+    // El botón solo aplica a tarjetas de texto: los bloques especiales y el
+    // HTML conservan su propio diseño y siguen siendo clicables completos.
+    const ctaEligible =
+        content.showActionButton === true &&
+        !Renderer &&
+        !content.htmlContent;
 
     const actionLabel =
         content.firstText?.text ??
@@ -150,7 +158,12 @@ export const PromoCard = ({
         if (action && onAction) onAction(item, action);
     };
 
-    const renderActionLayer = () => {
+    const renderAction = (
+        className: string,
+        label: string,
+        children?: ReactNode,
+        style?: CSSProperties
+    ) => {
         if (!action || action.type === "none") return null;
 
         if (action.type === "internal") {
@@ -158,9 +171,12 @@ export const PromoCard = ({
                 <Link
                     to={action.to}
                     onClick={fireAction}
-                    aria-label={actionLabel}
-                    className={ACTION_LAYER_CLASS}
-                />
+                    aria-label={label}
+                    className={className}
+                    style={style}
+                >
+                    {children}
+                </Link>
             );
         }
 
@@ -170,9 +186,12 @@ export const PromoCard = ({
                 <Link
                     to={to}
                     onClick={fireAction}
-                    aria-label={actionLabel}
-                    className={ACTION_LAYER_CLASS}
-                />
+                    aria-label={label}
+                    className={className}
+                    style={style}
+                >
+                    {children}
+                </Link>
             );
         }
 
@@ -186,9 +205,12 @@ export const PromoCard = ({
                 <Link
                     to={to}
                     onClick={fireAction}
-                    aria-label={actionLabel}
-                    className={ACTION_LAYER_CLASS}
-                />
+                    aria-label={label}
+                    className={className}
+                    style={style}
+                >
+                    {children}
+                </Link>
             );
         }
 
@@ -199,9 +221,12 @@ export const PromoCard = ({
                     target={action.newTab === false ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     onClick={fireAction}
-                    aria-label={actionLabel}
-                    className={ACTION_LAYER_CLASS}
-                />
+                    aria-label={label}
+                    className={className}
+                    style={style}
+                >
+                    {children}
+                </a>
             );
         }
 
@@ -222,11 +247,36 @@ export const PromoCard = ({
                     handler(action.payload);
                     fireAction();
                 }}
-                aria-label={actionLabel}
-                className={ACTION_LAYER_CLASS}
-            />
+                aria-label={label}
+                className={className}
+                style={style}
+            >
+                {children}
+            </button>
         );
     };
+
+    // Con botón visible, el botón es el único elemento interactivo y el resto
+    // de la tarjeta deja de ser clicable. Sin botón, toda la tarjeta navega.
+    const ctaElement = ctaEligible
+        ? renderAction(
+              CTA_CLASS,
+              actionButtonLabel,
+              <>
+                  {actionButtonLabel}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </>,
+              {
+                  color: baseColor,
+                  borderColor: baseColor,
+                  backgroundColor: "rgba(255,255,255,0.16)",
+              }
+          )
+        : null;
+    const showCta = Boolean(ctaElement);
+    const fullCardAction = showCta
+        ? null
+        : renderAction(ACTION_LAYER_CLASS, actionLabel);
 
     return (
         <article
@@ -297,20 +347,9 @@ export const PromoCard = ({
                         <PromoTextBlock text={content.thirdText} color={baseColor} />
                     </div>
 
-                    {showActionButton || content.legendText ? (
+                    {showCta || content.legendText ? (
                         <div className="mt-3 flex flex-col items-start gap-2">
-                            {showActionButton ? (
-                                <span
-                                    className="inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-sm"
-                                    style={{
-                                        color: baseColor,
-                                        borderColor: baseColor,
-                                        backgroundColor: "rgba(255,255,255,0.16)",
-                                    }}
-                                >
-                                    {actionButtonLabel}
-                                </span>
-                            ) : null}
+                            {ctaElement}
                             {content.legendText ? (
                                 <p
                                     className="text-xs font-light leading-snug opacity-80"
@@ -324,7 +363,7 @@ export const PromoCard = ({
                 </div>
             )}
 
-            {renderActionLayer()}
+            {fullCardAction}
         </article>
     );
 };
