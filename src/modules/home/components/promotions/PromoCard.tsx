@@ -332,7 +332,7 @@ export const PromoCard = ({
                 <div
                     className={clsx(
                         "pointer-events-none relative z-10 flex h-full flex-col",
-                        hasVideo ? "p-4 pb-12 sm:p-5 sm:pb-14" : "p-4 sm:p-5"
+                        hasVideo ? "p-3 pb-12" : "p-3"
                     )}
                 >
                     <div
