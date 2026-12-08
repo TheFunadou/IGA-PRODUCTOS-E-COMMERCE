@@ -76,6 +76,16 @@ html {
     visibility: hidden !important;
 }
 
+/* Carrusel de promociones: scroll nativo sin barra visible */
+.promos-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.promos-track::-webkit-scrollbar {
+    display: none;
+}
+
 /* Pantalla de error global: aterrizaje y eco del marcador de coordenadas */
 @keyframes marker-drop {
     0% {
