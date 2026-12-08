@@ -23,6 +23,7 @@
     "axios": "1.20.0",
     "clsx": "^2.1.1",
     "daisyui": "5.5.19",
+    "dompurify": "^3.5.1",
     "lucide-react": "^0.544.0",
     "posthog-js": "^1.438.13",
     "react": "^19.3.1",

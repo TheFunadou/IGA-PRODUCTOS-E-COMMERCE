@@ -159,3 +159,21 @@ export const phCouponSubmitted = (code: string) =>
 /** El cupón surtió efecto en la orden (visible en CheckoutV3). */
 export const phCouponApplied = (code: string, discount: number) =>
     capture("Coupon Applied", { code, discount });
+
+/* Promociones del escaparate (carrusel de la home). */
+
+/** Una tarjeta de promoción entró al viewport (una vez por sesión). */
+export const phPromoImpression = (props: {
+    promo_id: string;
+    promo_position: number;
+    promo_view: "vertical" | "horizontal";
+}) => capture("Promo Impression", props);
+
+/** El usuario hizo clic en una tarjeta de promoción. */
+export const phPromoClick = (props: {
+    promo_id: string;
+    promo_position: number;
+    promo_view: "vertical" | "horizontal";
+    action_type: string;
+    target?: string;
+}) => capture("Promo Click", props);
