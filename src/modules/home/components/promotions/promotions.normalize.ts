@@ -92,6 +92,19 @@ const normalizeMediaWithLegacy = (raw: UnknownRecord): PromoMedia | undefined =>
     return undefined;
 };
 
+const normalizeCategoryTags = (raw: unknown): string[] | undefined => {
+    if (!Array.isArray(raw)) return undefined;
+    const tags = Array.from(
+        new Set(
+            raw
+                .filter((entry): entry is string => typeof entry === "string")
+                .map((entry) => entry.trim())
+                .filter(Boolean)
+        )
+    ).slice(0, 8);
+    return tags.length > 0 ? tags : undefined;
+};
+
 const normalizeAction = (raw: unknown): PromoAction | undefined => {
     if (!isRecord(raw)) return undefined;
     switch (raw.type) {
@@ -109,10 +122,15 @@ const normalizeAction = (raw: unknown): PromoAction | undefined => {
                     newTab: raw.newTab !== false,
                 }
                 : undefined;
-        case "category":
-            return asString(raw.category)
-                ? { type: "category", category: asString(raw.category)! }
-                : undefined;
+        case "category": {
+            if (!asString(raw.category)) return undefined;
+            const tags = normalizeCategoryTags(raw.tags);
+            return {
+                type: "category",
+                category: asString(raw.category)!,
+                ...(tags ? { tags } : {}),
+            };
+        }
         case "product":
             return asString(raw.category) && asString(raw.slug) && asString(raw.sku)
                 ? {

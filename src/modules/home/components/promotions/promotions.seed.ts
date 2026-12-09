@@ -9,7 +9,7 @@ export const HOME_PROMOS_SEED: PromosContent = [
     {
         id: "seed-bienvenida",
         view: "vertical",
-        backgroundColor: "#0B2A5B",
+        backgroundColor: "#F6F1E7",
         content: {
             firstText: {
                 text: "Continúa comprando",
@@ -25,7 +25,7 @@ export const HOME_PROMOS_SEED: PromosContent = [
                 size: "sm",
             },
             legendText: "Envío gratis desde $999",
-            textColor: "#FFFFFF",
+            textColor: "#16130F",
             separation: "base",
             textPosition: "top",
             showActionButton: false,
@@ -36,7 +36,7 @@ export const HOME_PROMOS_SEED: PromosContent = [
     {
         id: "seed-audio",
         view: "vertical",
-        backgroundColor: "#C2410C",
+        backgroundColor: "#E8F0E9",
         content: {
             firstText: {
                 text: "Hasta 30% en audio",
@@ -52,7 +52,7 @@ export const HOME_PROMOS_SEED: PromosContent = [
                 size: "sm",
             },
             legendText: "Oferta válida hasta agotar existencias",
-            textColor: "#FFFFFF",
+            textColor: "#16130F",
             separation: "base",
             textPosition: "top",
             showActionButton: false,
@@ -63,7 +63,7 @@ export const HOME_PROMOS_SEED: PromosContent = [
     {
         id: "seed-regalos",
         view: "vertical",
-        backgroundColor: "#0F766E",
+        backgroundColor: "#F3E9DC",
         content: {
             firstText: {
                 text: "Tecnología para regalar",
@@ -79,7 +79,7 @@ export const HOME_PROMOS_SEED: PromosContent = [
                 size: "sm",
             },
             legendText: "Selección especial de temporada",
-            textColor: "#FFFFFF",
+            textColor: "#16130F",
             separation: "base",
             textPosition: "top",
             showActionButton: false,

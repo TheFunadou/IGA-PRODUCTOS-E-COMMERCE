@@ -52,7 +52,7 @@ export type PromoAction =
     | { type: "none" }
     | { type: "internal"; to: string }
     | { type: "external"; href: string; newTab?: boolean }
-    | { type: "category"; category: string }
+    | { type: "category"; category: string; tags?: string[] }
     | { type: "product"; category: string; slug: string; sku: string }
     | { type: "custom"; handler: string; payload?: Record<string, unknown> };
 

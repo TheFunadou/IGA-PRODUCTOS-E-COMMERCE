@@ -181,7 +181,9 @@ export const PromoCard = ({
         }
 
         if (action.type === "category") {
-            const to = `/?category=${encodeURIComponent(action.category)}`;
+            const params = new URLSearchParams({ category: action.category });
+            if (action.tags?.length) params.set("tags", action.tags.join(","));
+            const to = `/?${params.toString()}`;
             return (
                 <Link
                     to={to}

@@ -81,6 +81,11 @@ export const ShopV3 = () => {
     const filters = useShopFilters();
     const [searchParams, setSearchParams] = useSearchParams();
     const categoryParam = searchParams.get("category");
+    const tagsParam = searchParams.get("tags");
+    /** Tags que llegaron en el enlace del banner y esperan a que cargue la categoría. */
+    const requestedTagsRef = useRef<string[] | null>(null);
+    /** Categoría a la que pertenecen esos tags para no aplicarlos a la anterior. */
+    const requestedCategoryRef = useRef<string | null>(null);
 
     /* ── Etiquetas de la categoría seleccionada ── */
     const { data: publicTags, isLoading: tagsLoading } = useFetchPublicCategoryTags(
@@ -312,29 +317,69 @@ export const ShopV3 = () => {
         scrollToTienda();
     }, [filters.debouncedTagIds]);
 
-    /* ── Categoría solicitada desde fuera (nav/carrito/breadcrumb → ?category=...) ──
-       Acepta uuid, nombre o slug. Si es la misma categoría, conserva filtros y página. */
+    /* ── Categoría solicitada desde fuera (nav/carrito/breadcrumb/banner → ?category=...&tags=...) ──
+       Acepta uuid, nombre o slug. Si es la misma categoría, conserva la página
+       pero reemplaza los filtros por los del enlace. Los tags se aplican cuando
+       la categoría termina de cargar sus etiquetas. */
     useEffect(() => {
         if (!categoryParam) return;
         if (!navigation.categories || navigation.categories.length === 0) return;
 
+        const tags = (tagsParam ?? "")
+            .split(",")
+            .map((tag) => tag.trim())
+            .filter(Boolean)
+            .slice(0, 8);
+
         const category = findCategoryByParam(categoryParam, navigation.categories);
         setSearchParams({}, { replace: true });
-        if (!category) return;
-        if (navigation.selectedCategory?.uuid === category.uuid) return;
 
-        // Otra categoría: se descarta el scroll pendiente y se empieza de cero.
+        requestedTagsRef.current = null;
+        requestedCategoryRef.current = null;
+        if (!category) return;
+        if (tags.length > 0) {
+            requestedTagsRef.current = tags;
+            requestedCategoryRef.current = category.uuid;
+        }
+
+        // Se descarta el scroll pendiente y se empieza de cero.
         pendingRestoreRef.current = null;
         restoreStartedRef.current = true;
         cancelScrollRestoreRef.current?.();
         cancelScrollRestoreRef.current = null;
         clearShopScroll();
 
+        const sameCategory = navigation.selectedCategory?.uuid === category.uuid;
+        if (sameCategory && tags.length === 0) {
+            scrollToTienda();
+            return;
+        }
         filters.resetFilters();
-        navigation.selectCategory(category);
+        if (!sameCategory) {
+            navigation.selectCategory(category);
+        }
         scrollToTienda();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [categoryParam, navigation.categories]);
+    }, [categoryParam, tagsParam, navigation.categories]);
+
+    /* Aplica los tags del enlace cuando ya se conocen los tags de la categoría. */
+    useEffect(() => {
+        const requested = requestedTagsRef.current;
+        const requestedCategory = requestedCategoryRef.current;
+        if (!requested || !requestedCategory) return;
+        if (!navigation.selectedCategory || tagsLoading) return;
+        if (navigation.selectedCategory.uuid !== requestedCategory) return;
+        const validTags = new Set(categoryTags.map((tag) => tag.id));
+        filters.replaceTags(requested.filter((id) => validTags.has(id)));
+        requestedTagsRef.current = null;
+        requestedCategoryRef.current = null;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [
+        categoryTags,
+        tagsLoading,
+        navigation.selectedCategory,
+        filters.replaceTags,
+    ]);
 
     /* ── Poda de datos persistidos que ya no existen ── */
     useEffect(() => {
