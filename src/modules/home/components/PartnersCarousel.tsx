@@ -1,12 +1,12 @@
 import Marquee from "react-fast-marquee";
-import img1 from "../../../assets/distributors/1.webp"
-import img2 from "../../../assets/distributors/2.webp";
-import img3 from "../../../assets/distributors/3.webp";
-import img4 from "../../../assets/distributors/4.webp";
-import img5 from "../../../assets/distributors/5.webp";
-import img6 from "../../../assets/distributors/6.webp";
-import img7 from "../../../assets/distributors/7.webp";
-import img8 from "../../../assets/distributors/8.webp";
+import img1 from "../../../assets/distributors/myers-logo.webp"
+import img2 from "../../../assets/distributors/priosa-logo.webp";
+import img3 from "../../../assets/distributors/contenedores-y-senalamientos-medina-logo.webp";
+import img4 from "../../../assets/distributors/bime-logo.webp";
+import img5 from "../../../assets/distributors/vallen-logo.webp";
+import img6 from "../../../assets/distributors/sva-logo.webp";
+import img7 from "../../../assets/distributors/ferreshop-logo.webp";
+import img8 from "../../../assets/distributors/amerine-logo.webp";
 
 const PartnersCarousel = () => {
 

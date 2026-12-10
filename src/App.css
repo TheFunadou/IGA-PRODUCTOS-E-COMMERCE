@@ -393,13 +393,14 @@ html {
     display: grid;
     place-items: center;
     flex: none;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 4.25rem;
+    height: 4.25rem;
     overflow: hidden;
     border: 1px solid;
     border-radius: 0.8rem;
-    background: rgb(127 127 127 / 0.08);
-    font-size: 0.75rem;
+    /* Fondo claro fijo: los logos tienen trazos oscuros y fondo transparente. */
+    background: #fff;
+    font-size: 0.875rem;
     font-weight: 800;
 }
 
@@ -407,7 +408,7 @@ html {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 0.2rem;
+    padding: 0.25rem;
 }
 
 .mx-popover__distributor {
@@ -829,10 +830,192 @@ html {
     pointer-events: none;
 }
 
+/* Página Acerca de IGA: hero, sello de trayectoria y panel de principios.
+   La retícula y los glows continúan la familia visual de Cobertura y Certificaciones. */
+.about-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(125 211 252 / 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to right, #000 5%, transparent 70%);
+    -webkit-mask-image: linear-gradient(to right, #000 5%, transparent 70%);
+    pointer-events: none;
+}
+
+.about-hero__glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.about-hero__glow--left {
+    top: -14rem;
+    left: -10rem;
+    width: 30rem;
+    height: 30rem;
+    background: rgb(37 99 235 / 0.32);
+}
+
+.about-hero__glow--right {
+    right: -12rem;
+    bottom: -18rem;
+    width: 34rem;
+    height: 34rem;
+    background: rgb(250 204 21 / 0.14);
+}
+
+/* Sello de trayectoria: anillos, texto circular y año de fundación. */
+.about-seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.about-seal__ring {
+    position: absolute;
+    inset: 4%;
+    border: 2px dashed rgb(250 204 21 / 0.45);
+    border-radius: 9999px;
+}
+
+.about-seal__ring--inner {
+    inset: 15%;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(186 230 253 / 0.22);
+}
+
+.about-seal__spin {
+    position: absolute;
+    inset: 7%;
+}
+
+.about-seal__spin--animated {
+    animation: about-seal-spin 56s linear infinite;
+}
+
+.about-seal__text {
+    fill: rgb(186 230 253 / 0.85);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.about-seal__core {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 54%;
+    aspect-ratio: 1;
+    gap: 0.1rem;
+    border: 1px solid rgb(250 204 21 / 0.4);
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle at 32% 26%,
+        rgb(250 204 21 / 0.28),
+        rgb(23 37 84 / 0.95) 72%
+    );
+    box-shadow:
+        0 0 48px rgb(250 204 21 / 0.16),
+        inset 0 0 24px rgb(250 204 21 / 0.14);
+    text-align: center;
+}
+
+.about-seal__since {
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgb(253 224 71);
+}
+
+.about-seal__year {
+    font-family: var(--font-staatliches);
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    line-height: 1;
+    color: #fff;
+}
+
+.about-seal__place {
+    padding: 0 0.35rem;
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: rgb(186 230 253 / 0.85);
+}
+
+.about-seal__badge {
+    position: absolute;
+    bottom: 1%;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgb(250 204 21 / 0.4);
+    border-radius: 9999px;
+    background: rgb(250 204 21 / 0.14);
+    color: #fef08a;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+@keyframes about-seal-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Panel de principios: retícula tenue y número de sección como marca de agua. */
+.principle-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(125 211 252 / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(245deg, #000 0%, transparent 55%);
+    -webkit-mask-image: linear-gradient(245deg, #000 0%, transparent 55%);
+    pointer-events: none;
+}
+
+.principle-watermark {
+    position: absolute;
+    right: 1.5rem;
+    bottom: -2rem;
+    font-family: var(--font-staatliches);
+    font-size: 12rem;
+    line-height: 1;
+    color: rgb(255 255 255 / 0.04);
+    pointer-events: none;
+}
+
+/* Fachada de video: se usa una tarjeta de marca hasta que el usuario abre el iframe. */
+.about-video-card {
+    background:
+        radial-gradient(circle at 80% 15%, rgb(37 99 235 / 0.45), transparent 55%),
+        linear-gradient(160deg, #172554 0%, #0f172a 100%);
+}
+
+.about-video-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(125 211 252 / 0.18) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(to bottom, #000, transparent 70%);
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
+    pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .marker-drop,
     .marker-ping,
-    .heart-pop {
+    .heart-pop,
+    .about-seal__spin--animated {
         animation: none;
     }
 

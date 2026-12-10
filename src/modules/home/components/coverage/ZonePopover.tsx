@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import clsx from "clsx";
 import { ExternalLink, Mail, MapPin, X } from "lucide-react";
 import { getZoneColorVar } from "../../data/coverageZones";
+import { getDistributorLogo } from "../../data/distributorLogos";
 import type { CoverageZone, Distributor } from "../../types/coverageTypes";
 
 export type PopoverCloseReason = "escape" | "button" | "outside";
@@ -158,13 +159,16 @@ interface DistributorAvatarProps {
 
 const DistributorAvatar = ({ distributor, color }: DistributorAvatarProps) => {
     const [logoFailed, setLogoFailed] = useState(false);
-    const hasLogo = Boolean(distributor.distributorLogo) && !logoFailed;
+    const logo =
+        distributor.distributorLogo?.trim() ||
+        getDistributorLogo(distributor.distributorName);
+    const hasLogo = Boolean(logo) && !logoFailed;
 
     return (
         <span className="mx-popover__avatar" style={{ borderColor: color }} aria-hidden="true">
             {hasLogo ? (
                 <img
-                    src={distributor.distributorLogo}
+                    src={logo}
                     alt=""
                     loading="lazy"
                     onError={() => setLogoFailed(true)}

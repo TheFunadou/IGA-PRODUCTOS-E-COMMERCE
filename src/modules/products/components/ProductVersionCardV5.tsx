@@ -201,7 +201,14 @@ const ProductVersionCardV5 = ({ data, viewMode = "grid", className, imageLoading
             {/* Desktop Version */}
             <div className="w-full h-full hidden sm:block">
                 {images.length > 1 ? (
-                    <figure className="hover-gallery w-full h-full">
+                    <Link
+                        to={detailUrl}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        draggable
+                        onDragStart={(e) => setProductLinkDragData(e, detailUrl)}
+                        className="hover-gallery w-full h-full pointer-events-auto"
+                    >
                         {images.slice(0, 4).map((imgUrl, i) => (
                             <img
                                 key={i}
@@ -212,7 +219,7 @@ const ProductVersionCardV5 = ({ data, viewMode = "grid", className, imageLoading
                                 draggable={false}
                             />
                         ))}
-                    </figure>
+                    </Link>
                 ) : (
                     <img
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover/card:scale-105"
