@@ -13,7 +13,20 @@ const POPOVER_GAP = 14;
 const EDGE_PADDING = 8;
 const ARROW_TOLERANCE = 28;
 
+const PRESENCE_ORDER: Distributor["presence"][] = ["branch", "commercial", "coverage"];
+
+const PRESENCE_LABELS: Record<Distributor["presence"], string> = {
+    branch: "Sucursal",
+    commercial: "Oficina comercial",
+    coverage: "Cobertura",
+};
+
 type DistributorScope = "state" | "zone";
+
+interface DistributorGroup {
+    name: string;
+    entries: Distributor[];
+}
 
 interface ZonePopoverProps {
     zone: CoverageZone;
@@ -49,6 +62,95 @@ const initialsFrom = (name: string): string =>
         .map((word) => word[0]?.toUpperCase() ?? "")
         .join("");
 
+const joinList = (items: string[]): string => {
+    if (items.length === 0) return "";
+    if (items.length === 1) return items[0];
+    return `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
+};
+
+const groupDistributors = (entries: Distributor[]): DistributorGroup[] => {
+    const groups = new Map<string, Distributor[]>();
+
+    for (const entry of entries) {
+        const current = groups.get(entry.distributorName) ?? [];
+        current.push(entry);
+        groups.set(entry.distributorName, current);
+    }
+
+    return Array.from(groups, ([name, groupEntries]) => ({
+        name,
+        entries: groupEntries,
+    }));
+};
+
+const groupPresence = (entries: Distributor[]): Distributor["presence"][] => {
+    const present = new Set(entries.map((entry) => entry.presence));
+    return PRESENCE_ORDER.filter((presence) => present.has(presence));
+};
+
+const sumLocations = (entries: Distributor[], presence: Distributor["presence"]): number =>
+    entries
+        .filter((entry) => entry.presence === presence)
+        .reduce((total, entry) => total + (entry.branchCount ?? entry.cities.length), 0);
+
+const describeStateEntry = (entry: Distributor): string => {
+    if (entry.presence === "coverage" && entry.cities.length === 0) {
+        if (entry.coverageAreas?.length) {
+            const count = entry.coverageAreas.length;
+            return `Cobertura en ${count} ${count === 1 ? "municipio" : "municipios"}`;
+        }
+        return entry.coverageNote ?? "Cobertura declarada, sin sucursal confirmada";
+    }
+
+    const branches = entry.branchCount ?? entry.cities.length;
+
+    if (branches === 1 && entry.cities.length === 1) return entry.cities[0];
+
+    return `${branches} ${branches === 1 ? "sucursal" : "sucursales"} · ${joinList(entry.cities)}`;
+};
+
+const describeZoneGroup = (entries: Distributor[]): string => {
+    const branches = sumLocations(entries, "branch");
+    const commercial = sumLocations(entries, "commercial");
+    const physicalStates = new Set(
+        entries
+            .filter((entry) => entry.presence !== "coverage")
+            .map((entry) => entry.state)
+    );
+    const coverageStates = new Set(
+        entries
+            .filter((entry) => entry.presence === "coverage" || entry.coverageAreas?.length)
+            .map((entry) => entry.state)
+    );
+    const coverageOnlyStates = Array.from(coverageStates).filter(
+        (state) => !physicalStates.has(state)
+    );
+
+    if (branches === 0 && commercial === 0) {
+        return `Cobertura en ${joinList(Array.from(coverageStates))}`;
+    }
+
+    const parts: string[] = [];
+    if (branches > 0) {
+        parts.push(`${branches} ${branches === 1 ? "sucursal" : "sucursales"}`);
+    }
+    if (commercial > 0) {
+        parts.push(`${commercial} ${commercial === 1 ? "oficina comercial" : "oficinas comerciales"}`);
+    }
+
+    const stateLabel = `${physicalStates.size} ${
+        physicalStates.size === 1 ? "estado" : "estados"
+    }`;
+    let coverageLabel = "";
+    if (coverageOnlyStates.length > 0) {
+        coverageLabel = ` · cobertura declarada en ${joinList(coverageOnlyStates)}`;
+    } else if (coverageStates.size > 0) {
+        coverageLabel = " · incluye cobertura municipal";
+    }
+
+    return `${parts.join(" y ")} en ${stateLabel}${coverageLabel}`;
+};
+
 interface DistributorAvatarProps {
     distributor: Distributor;
     color: string;
@@ -68,7 +170,7 @@ const DistributorAvatar = ({ distributor, color }: DistributorAvatarProps) => {
                     onError={() => setLogoFailed(true)}
                 />
             ) : (
-                initialsFrom(distributor.distributorName)
+                distributor.distributorInitials || initialsFrom(distributor.distributorName)
             )}
         </span>
     );
@@ -187,7 +289,7 @@ const ZonePopover = ({
 
             const focusables = Array.from(
                 panelRef.current.querySelectorAll<HTMLElement>(
-                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
                 )
             );
             if (focusables.length === 0) return;
@@ -226,12 +328,14 @@ const ZonePopover = ({
     const contactHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
         `Consulta sobre ${zone.name}`
     )}`;
-    const visibleDistributors =
+
+    const scopeEntries =
         scope === "zone"
             ? zone.distributors
             : zone.distributors.filter((distributor) => distributor.state === selectedStateName);
+    const groups = groupDistributors(scopeEntries);
+    const hasVisibleDistributors = groups.length > 0;
     const scopeLabel = scope === "zone" ? "toda la zona" : selectedStateName;
-    const hasVisibleDistributors = visibleDistributors.length > 0;
 
     const selectState = (nextStateId: string) => {
         setScope("state");
@@ -254,8 +358,8 @@ const ZonePopover = ({
                 tabIndex={-1}
             >
                 <span className="sr-only" aria-live="polite">
-                    {`Distribuidores de ${zone.name}. ${scopeLabel}: ${visibleDistributors.length} resultado${
-                        visibleDistributors.length === 1 ? "" : "s"
+                    {`Distribuidores de ${zone.name}. ${scopeLabel}: ${groups.length} empresa${
+                        groups.length === 1 ? "" : "s"
                     }.`}
                 </span>
 
@@ -273,12 +377,15 @@ const ZonePopover = ({
                     <div className="mx-popover__body">
                         <div className="mx-popover__head">
                             <div className="min-w-0">
-                                <p className="mx-popover__eyebrow">Cobertura Iga</p>
+                                <p className="mx-popover__eyebrow">Red de distribución</p>
                                 <h3 id={titleId} className="mx-popover__title font-staatliches">
                                     {zone.name}
                                 </h3>
                                 <p className="mx-popover__state">
-                                    <MapPin size={13} aria-hidden="true" /> {selectedStateName}
+                                    <MapPin size={13} aria-hidden="true" />{" "}
+                                    {scope === "zone"
+                                        ? `Toda la zona · ${zone.states.length} estados`
+                                        : selectedStateName}
                                 </p>
                             </div>
                             <button
@@ -336,48 +443,103 @@ const ZonePopover = ({
                         </div>
 
                         <p className="mx-popover__label">
-                            Distribuidores en {scopeLabel} ({visibleDistributors.length})
+                            Distribuidores en {scopeLabel} ({groups.length})
                         </p>
 
                         {hasVisibleDistributors ? (
                             <ul className="mx-popover__list">
-                                {visibleDistributors.map((distributor) => (
-                                    <li
-                                        key={`${distributor.zoneId}-${distributor.distributorName}`}
-                                        className="mx-popover__item"
-                                    >
-                                        <DistributorAvatar distributor={distributor} color={color} />
-                                        <div className="min-w-0 flex-1">
-                                            <p className="mx-popover__distributor">
-                                                {distributor.distributorName}
-                                            </p>
-                                            <p className="mx-popover__meta">
-                                                {distributor.city}, {distributor.state}
-                                            </p>
-                                            {distributor.distributorWebsiteUrl && (
-                                                <a
-                                                    className="mx-popover__site"
-                                                    href={distributor.distributorWebsiteUrl}
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                >
-                                                    Sitio web <ExternalLink size={12} aria-hidden="true" />
-                                                    <span className="sr-only">
-                                                        {" "}
-                                                        de {distributor.distributorName} (se abre en otra pestaña)
-                                                    </span>
-                                                </a>
-                                            )}
-                                        </div>
-                                    </li>
-                                ))}
+                                {groups.map((group) => {
+                                    const coverageEntry =
+                                        scope === "state" ? group.entries[0] : null;
+                                    const meta =
+                                        scope === "zone"
+                                            ? describeZoneGroup(group.entries)
+                                            : describeStateEntry(group.entries[0]);
+                                    const presences = groupPresence(group.entries);
+                                    const hasCoverageAreas = group.entries.some(
+                                        (entry) => Boolean(entry.coverageAreas?.length)
+                                    );
+                                    const websiteUrl = group.entries.find(
+                                        (entry) => entry.distributorWebsiteUrl
+                                    )?.distributorWebsiteUrl;
+
+                                    return (
+                                        <li key={group.name} className="mx-popover__item">
+                                            <DistributorAvatar
+                                                distributor={group.entries[0]}
+                                                color={color}
+                                            />
+                                            <div className="min-w-0 flex-1">
+                                                <p className="mx-popover__distributor">
+                                                    {group.name}
+                                                </p>
+
+                                                <div className="mx-popover__tags">
+                                                    {presences.map((presence) => (
+                                                        <span
+                                                            key={presence}
+                                                            className={clsx(
+                                                                "mx-popover__tag",
+                                                                `mx-popover__tag--${presence}`
+                                                            )}
+                                                        >
+                                                            {PRESENCE_LABELS[presence]}
+                                                        </span>
+                                                    ))}
+                                                    {hasCoverageAreas && !presences.includes("coverage") && (
+                                                        <span className="mx-popover__tag mx-popover__tag--coverage">
+                                                            Cobertura
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <p className="mx-popover__meta">{meta}</p>
+
+                                                {coverageEntry?.coverageAreas?.length ? (
+                                                    <details
+                                                        className="mx-popover__coverage"
+                                                        open={coverageEntry.presence === "coverage"}
+                                                    >
+                                                        <summary>
+                                                            Cobertura en{" "}
+                                                            {coverageEntry.coverageAreas.length}{" "}
+                                                            {coverageEntry.coverageAreas.length === 1
+                                                                ? "municipio"
+                                                                : "municipios"}
+                                                        </summary>
+                                                        <p>{joinList(coverageEntry.coverageAreas)}</p>
+                                                    </details>
+                                                ) : null}
+
+                                                {websiteUrl && (
+                                                    <a
+                                                        className="mx-popover__site"
+                                                        href={websiteUrl}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                    >
+                                                        Sitio web{" "}
+                                                        <ExternalLink size={12} aria-hidden="true" />
+                                                        <span className="sr-only">
+                                                            {" "}
+                                                            de {group.name} (se abre en otra pestaña)
+                                                        </span>
+                                                    </a>
+                                                )}
+                                            </div>
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         ) : (
                             <div className="mx-popover__empty">
                                 <p>
                                     {scope === "zone"
-                                        ? "Aún no tenemos distribuidores registrados en esta zona."
-                                        : `Aún no tenemos distribuidores registrados en ${selectedStateName}.`}
+                                        ? "No hay sucursales de distribuidores registradas en esta zona."
+                                        : `No hay sucursales de distribuidores registradas en ${selectedStateName}.`}
+                                </p>
+                                <p className="mx-popover__empty-note">
+                                    Escríbenos para consultar la cobertura de tu zona.
                                 </p>
                                 {scope === "state" && zone.distributors.length > 0 && (
                                     <button

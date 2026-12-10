@@ -42,7 +42,7 @@ const CoverageHero = () => {
                             </p>
                             <p>
                                 Contamos con presencia nacional e internacional,
-                                llegando a distribuidores y clientes en toda la
+                                con sucursales y cobertura en gran parte de la
                                 república y más allá de nuestras fronteras.
                             </p>
                         </div>

@@ -17,12 +17,24 @@ export interface CoverageStateRef {
     name: string;
 }
 
-/** Forma acordada para cada distribuidor en el JSON editable. */
+/** Cómo está presente un distribuidor en un estado:
+ *  - branch: sucursal u centro de operación confirmado.
+ *  - commercial: oficina comercial sin sucursal.
+ *  - coverage: cobertura declarada, sin presencia física confirmada. */
+export type DistributorPresence = "branch" | "commercial" | "coverage";
+
+/** Una entrada por empresa y estado. Las ciudades se agrupan para no repetir
+ *  la misma ficha por cada sucursal. */
 export interface Distributor {
     zoneId: string;
     distributorName: string;
+    distributorInitials: string;
     state: string;
-    city: string;
+    cities: string[];
+    coverageAreas?: string[];
+    presence: DistributorPresence;
+    branchCount?: number;
+    coverageNote?: string;
     distributorLogo: string;
     distributorWebsiteUrl: string;
 }

@@ -25,11 +25,67 @@
             "distributors": [
                 {
                     "zoneId": "noroeste",
-                    "distributorName": "EJEMPLO — Distribuidora del Pacífico",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
                     "state": "Baja California",
-                    "city": "Tijuana",
+                    "cities": [
+                        "Tijuana",
+                        "Mexicali"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noroeste",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Sonora",
+                    "cities": [
+                        "Hermosillo",
+                        "Nogales"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noroeste",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Sinaloa",
+                    "cities": [
+                        "Culiacán",
+                        "Mazatlán"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noroeste",
+                    "distributorName": "SVA México",
+                    "distributorInitials": "SVA",
+                    "state": "Sonora",
+                    "cities": [
+                        "Hermosillo"
+                    ],
+                    "presence": "branch",
+                    "branchCount": 2,
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://svamexico.mx/"
+                },
+                {
+                    "zoneId": "noroeste",
+                    "distributorName": "Myers",
+                    "distributorInitials": "MY",
+                    "state": "Sonora",
+                    "cities": [
+                        "Hermosillo"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.casamyers.com.mx/"
                 }
             ]
         },
@@ -54,11 +110,57 @@
             "distributors": [
                 {
                     "zoneId": "norte",
-                    "distributorName": "EJEMPLO — Seguridad Industrial del Norte",
+                    "distributorName": "Myers",
+                    "distributorInitials": "MY",
                     "state": "Chihuahua",
-                    "city": "Ciudad Juárez",
+                    "cities": [
+                        "Chihuahua",
+                        "Delicias",
+                        "Jiménez",
+                        "Camargo",
+                        "Nuevo Casas Grandes",
+                        "Cuauhtémoc",
+                        "Hidalgo del Parral"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.casamyers.com.mx/"
+                },
+                {
+                    "zoneId": "norte",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Chihuahua",
+                    "cities": [
+                        "Chihuahua",
+                        "Ciudad Juárez"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "norte",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Durango",
+                    "cities": [
+                        "Durango"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "norte",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "Durango",
+                    "cities": [],
+                    "presence": "coverage",
+                    "coverageNote": "Cobertura declarada en el estado, sin sucursal confirmada",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
                 }
             ]
         },
@@ -87,11 +189,120 @@
             "distributors": [
                 {
                     "zoneId": "noreste",
-                    "distributorName": "EJEMPLO — Proveedora Industrial Noreste",
-                    "state": "Nuevo León",
-                    "city": "Monterrey",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Coahuila",
+                    "cities": [
+                        "Saltillo",
+                        "Torreón",
+                        "Monclova",
+                        "Piedras Negras"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Nuevo León",
+                    "cities": [
+                        "Monterrey",
+                        "San Nicolás",
+                        "Santa Catarina"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "San Luis Potosí",
+                    "cities": [
+                        "San Luis Potosí"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Tamaulipas",
+                    "cities": [
+                        "Tampico",
+                        "Reynosa",
+                        "Matamoros",
+                        "Nuevo Laredo"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "Tamaulipas",
+                    "cities": [
+                        "Tampico",
+                        "Reynosa"
+                    ],
+                    "coverageAreas": [
+                        "Ciudad Madero",
+                        "Altamira",
+                        "Ciudad Mante",
+                        "Ciudad Victoria",
+                        "Matamoros",
+                        "Nuevo Laredo",
+                        "Río Bravo",
+                        "Valle Hermoso"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "San Luis Potosí",
+                    "cities": [],
+                    "coverageAreas": [
+                        "Ciudad Valles",
+                        "San Luis Potosí"
+                    ],
+                    "presence": "coverage",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "SVA México",
+                    "distributorInitials": "SVA",
+                    "state": "Tamaulipas",
+                    "cities": [
+                        "Reynosa"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://svamexico.mx/"
+                },
+                {
+                    "zoneId": "noreste",
+                    "distributorName": "SVA México",
+                    "distributorInitials": "SVA",
+                    "state": "Nuevo León",
+                    "cities": [
+                        "Monterrey"
+                    ],
+                    "presence": "commercial",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://svamexico.mx/"
                 }
             ]
         },
@@ -132,19 +343,81 @@
             "distributors": [
                 {
                     "zoneId": "bajio-occidente",
-                    "distributorName": "EJEMPLO — Equipos de Protección Bajío",
-                    "state": "Jalisco",
-                    "city": "Guadalajara",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Aguascalientes",
+                    "cities": [
+                        "Aguascalientes"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
                 },
                 {
                     "zoneId": "bajio-occidente",
-                    "distributorName": "EJEMPLO — Seguridad Querétaro",
-                    "state": "Querétaro",
-                    "city": "Querétaro",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Guanajuato",
+                    "cities": [
+                        "León",
+                        "Celaya",
+                        "Silao",
+                        "Irapuato",
+                        "Apaseo el Grande"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "bajio-occidente",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Jalisco",
+                    "cities": [
+                        "Guadalajara",
+                        "Tlaquepaque"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "bajio-occidente",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Michoacán",
+                    "cities": [
+                        "Morelia",
+                        "Lázaro Cárdenas"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "bajio-occidente",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Querétaro",
+                    "cities": [
+                        "Querétaro"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "bajio-occidente",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "Querétaro",
+                    "cities": [
+                        "Querétaro"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
                 }
             ]
         },
@@ -181,19 +454,114 @@
             "distributors": [
                 {
                     "zoneId": "centro",
-                    "distributorName": "EJEMPLO — Industrial Metropolitana",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
                     "state": "Ciudad de México",
-                    "city": "Ciudad de México",
+                    "cities": [
+                        "Ciudad de México"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
                 },
                 {
                     "zoneId": "centro",
-                    "distributorName": "EJEMPLO — Protectores del Centro",
-                    "state": "Puebla",
-                    "city": "Puebla",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Estado de México",
+                    "cities": [
+                        "Tlalnepantla",
+                        "Toluca",
+                        "Naucalpan",
+                        "Ecatepec"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Hidalgo",
+                    "cities": [
+                        "Tula",
+                        "Pachuca"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Morelos",
+                    "cities": [
+                        "Cuernavaca"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Puebla",
+                    "cities": [
+                        "Puebla"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Ferreshop",
+                    "distributorInitials": "FE",
+                    "state": "Ciudad de México",
+                    "cities": [
+                        "Cuauhtémoc (Centro)"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.ferreshop.com.mx/"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Priosa",
+                    "distributorInitials": "PR",
+                    "state": "Puebla",
+                    "cities": [
+                        "Puebla"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://priosa.com.mx/"
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Contenedores y Señalamientos Medina",
+                    "distributorInitials": "CM",
+                    "state": "Puebla",
+                    "cities": [
+                        "Puebla"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": ""
+                },
+                {
+                    "zoneId": "centro",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "Ciudad de México",
+                    "cities": [],
+                    "presence": "coverage",
+                    "coverageNote": "Cobertura declarada en la ciudad, sin sucursal confirmada",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
                 }
             ]
         },
@@ -210,11 +578,37 @@
             "distributors": [
                 {
                     "zoneId": "golfo",
-                    "distributorName": "EJEMPLO — Distribuidora Golfo",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
                     "state": "Veracruz",
-                    "city": "Veracruz",
+                    "cities": [
+                        "Poza Rica",
+                        "Veracruz"
+                    ],
+                    "coverageAreas": [
+                        "Xalapa",
+                        "Coatzacoalcos",
+                        "Córdoba",
+                        "Tuxpan",
+                        "Cosoleacaque"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
+                },
+                {
+                    "zoneId": "golfo",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Veracruz",
+                    "cities": [
+                        "Veracruz",
+                        "Coatzacoalcos",
+                        "Poza Rica"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
                 }
             ]
         },
@@ -236,16 +630,7 @@
                     "name": "Chiapas"
                 }
             ],
-            "distributors": [
-                {
-                    "zoneId": "sur-pacifico",
-                    "distributorName": "EJEMPLO — Seguridad Sur",
-                    "state": "Oaxaca",
-                    "city": "Oaxaca de Juárez",
-                    "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
-                }
-            ]
+            "distributors": []
         },
         {
             "zoneId": "peninsula",
@@ -272,11 +657,78 @@
             "distributors": [
                 {
                     "zoneId": "peninsula",
-                    "distributorName": "EJEMPLO — Distribuidora Peninsular",
-                    "state": "Yucatán",
-                    "city": "Mérida",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "Tabasco",
+                    "cities": [
+                        "Villahermosa"
+                    ],
+                    "coverageAreas": [
+                        "Comalcalco",
+                        "Cunduacán",
+                        "Emiliano Zapata",
+                        "Huimanguillo",
+                        "Jalpa de Méndez",
+                        "Macuspana",
+                        "Paraíso",
+                        "Teapa"
+                    ],
+                    "presence": "branch",
                     "distributorLogo": "",
-                    "distributorWebsiteUrl": "https://ejemplo.com"
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
+                },
+                {
+                    "zoneId": "peninsula",
+                    "distributorName": "Amarine Services",
+                    "distributorInitials": "AM",
+                    "state": "Campeche",
+                    "cities": [
+                        "Ciudad del Carmen"
+                    ],
+                    "coverageAreas": [
+                        "Campeche",
+                        "Champotón",
+                        "Escárcega"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.amarine.com.mx/"
+                },
+                {
+                    "zoneId": "peninsula",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Campeche",
+                    "cities": [
+                        "Ciudad del Carmen"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "peninsula",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Tabasco",
+                    "cities": [
+                        "Villahermosa"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
+                },
+                {
+                    "zoneId": "peninsula",
+                    "distributorName": "Vallen",
+                    "distributorInitials": "VA",
+                    "state": "Yucatán",
+                    "cities": [
+                        "Mérida"
+                    ],
+                    "presence": "branch",
+                    "distributorLogo": "",
+                    "distributorWebsiteUrl": "https://www.vallen.com.mx/"
                 }
             ]
         }

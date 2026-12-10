@@ -1,16 +1,16 @@
-import { FaHandshake, FaHeadset, FaShieldHalved, FaTruck } from "react-icons/fa6";
-import { TOTAL_COVERED_STATES } from "../../data/coverageZones";
+import { FaHandshake, FaHeadset, FaMapLocationDot, FaShieldHalved } from "react-icons/fa6";
+import { STATES_WITH_DISTRIBUTORS } from "../../data/coverageZones";
 
 /* Misma gramática visual que TrustStrip (2x2 en mobile, fila en md+), pero con
    los argumentos de confianza propios de la sección de cobertura. */
 const CoverageTrustBadges = () => {
     const badges = [
         { icon: FaShieldHalved, label: "ISO 9001:2015", sub: "Calidad certificada" },
-        { icon: FaTruck, label: "Envíos a todo México", sub: "Cobertura nacional" },
+        { icon: FaMapLocationDot, label: "Cobertura municipal", sub: "Municipios atendidos" },
         {
             icon: FaHandshake,
             label: "Red de distribuidores",
-            sub: `${TOTAL_COVERED_STATES} estados cubiertos`,
+            sub: `${STATES_WITH_DISTRIBUTORS} estados con sucursal`,
         },
         { icon: FaHeadset, label: "Atención dedicada", sub: "Asesor disponible" },
     ];

@@ -435,6 +435,72 @@ html {
     text-underline-offset: 2px;
 }
 
+.mx-popover__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.3rem;
+}
+
+.mx-popover__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.4rem;
+    border: 1px solid rgb(127 127 127 / 0.28);
+    border-radius: 9999px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.mx-popover__tag--branch {
+    border-color: color-mix(in srgb, var(--zone-centro) 45%, transparent);
+    background: color-mix(in srgb, var(--zone-centro) 10%, transparent);
+}
+
+.mx-popover__tag--commercial {
+    border-style: dashed;
+}
+
+.mx-popover__tag--coverage {
+    border-color: rgb(245 158 11 / 0.45);
+    background: rgb(245 158 11 / 0.12);
+}
+
+.mx-popover__coverage {
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    opacity: 0.85;
+}
+
+.mx-popover__coverage summary {
+    width: fit-content;
+    max-width: 100%;
+    cursor: pointer;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.mx-popover__coverage summary::marker {
+    color: var(--zone-centro);
+}
+
+.mx-popover__coverage p {
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+    opacity: 0.85;
+}
+
+.mx-popover__empty-note {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    opacity: 0.75;
+}
+
 .mx-popover__empty {
     display: flex;
     flex-direction: column;
@@ -640,6 +706,127 @@ html {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
+}
+
+/* Página de Cumplimientos Normativos: hero, sello y ficha de norma.
+   La retícula y los glows continúan la familia visual de Cobertura. */
+.cert-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(125 211 252 / 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to right, #000 5%, transparent 70%);
+    -webkit-mask-image: linear-gradient(to right, #000 5%, transparent 70%);
+    pointer-events: none;
+}
+
+.cert-hero__glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.cert-hero__glow--left {
+    top: -14rem;
+    left: -10rem;
+    width: 30rem;
+    height: 30rem;
+    background: rgb(37 99 235 / 0.32);
+}
+
+.cert-hero__glow--right {
+    right: -12rem;
+    bottom: -18rem;
+    width: 34rem;
+    height: 34rem;
+    background: rgb(250 204 21 / 0.12);
+}
+
+/* Sello de cumplimiento: anillos de hojas oficiales, texto circular y escudo. */
+.cert-seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.cert-seal__ring {
+    position: absolute;
+    inset: 4%;
+    border: 2px dashed rgb(250 204 21 / 0.45);
+    border-radius: 9999px;
+}
+
+.cert-seal__ring--inner {
+    inset: 15%;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgb(186 230 253 / 0.22);
+}
+
+.cert-seal__spin {
+    position: absolute;
+    inset: 7%;
+}
+
+.cert-seal__spin--animated {
+    animation: cert-seal-spin 56s linear infinite;
+}
+
+.cert-seal__text {
+    fill: rgb(186 230 253 / 0.85);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.cert-seal__core {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44%;
+    aspect-ratio: 1;
+    border: 1px solid rgb(250 204 21 / 0.4);
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle at 32% 26%,
+        rgb(250 204 21 / 0.3),
+        rgb(23 37 84 / 0.92) 72%
+    );
+    box-shadow:
+        0 0 48px rgb(250 204 21 / 0.16),
+        inset 0 0 24px rgb(250 204 21 / 0.14);
+}
+
+.cert-seal__core svg {
+    width: 40%;
+    height: auto;
+    color: rgb(253 224 71);
+}
+
+@keyframes cert-seal-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Ficha de norma: fondo de puntos que se desvanece, como papel de expediente. */
+.cert-sheet {
+    position: relative;
+}
+
+.cert-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: radial-gradient(rgb(100 116 139 / 0.2) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(245deg, #000 0%, transparent 45%);
+    -webkit-mask-image: linear-gradient(245deg, #000 0%, transparent 45%);
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

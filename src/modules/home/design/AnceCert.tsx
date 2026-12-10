@@ -8,6 +8,13 @@ const INTERVAL_DRIVE_DOWNLOAD =
 const INTERVAL_DRIVE_VIEW =
     "https://drive.google.com/file/d/1HgKWciUnLdKHyhPqHc7g1ufs9GxmD1cp/view";
 
+const MATRACA_G_DRIVE_PREVIEW =
+    "https://drive.google.com/file/d/1Cs-M_5MmkewixNsKeiaf0ECanN1CHP5l/preview";
+const MATRACA_G_DRIVE_DOWNLOAD =
+    "https://drive.google.com/uc?export=download&id=1Cs-M_5MmkewixNsKeiaf0ECanN1CHP5l";
+const MATRACA_G_DRIVE_VIEW =
+    "https://drive.google.com/file/d/1Cs-M_5MmkewixNsKeiaf0ECanN1CHP5l/view";
+
 function CertBlock({
     title,
     subtitle,
@@ -79,6 +86,14 @@ export const AnceCert = () => {
                 downloadHref={INTERVAL_DRIVE_DOWNLOAD}
                 printHref={INTERVAL_DRIVE_VIEW}
                 src={INTERVAL_DRIVE_PREVIEW}
+            />
+            <CertBlock
+                title="Certificado NYCE - NOM-115-STPS-2009"
+                subtitle="Para Cascos Iga Plagosur G Coraza A de Ajuste de Matraca"
+                downloadHref={MATRACA_G_DRIVE_DOWNLOAD}
+                downloadName="Certificado NYCE NOM-115-STPS-2009 - Iga Productos"
+                printHref={MATRACA_G_DRIVE_VIEW}
+                src={MATRACA_G_DRIVE_PREVIEW}
             />
         </div>
     );

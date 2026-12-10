@@ -13,7 +13,7 @@ const CoverageLegend = ({ activeZoneId, onSelectZone }: CoverageLegendProps) => 
         <div className="flex items-baseline justify-between gap-2 mb-3">
             <p className="text-xs sm:text-sm font-bold text-base-content/70">Explora por zona</p>
             <p className="text-[10px] uppercase tracking-widest text-base-content/45 font-semibold">
-                {ZONES.length} zonas · {TOTAL_COVERED_STATES} estados
+                {TOTAL_COVERED_STATES} estados en el mapa
             </p>
         </div>
         <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2">

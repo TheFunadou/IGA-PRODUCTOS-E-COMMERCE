@@ -9,12 +9,16 @@ import CoverageMapExplorer from "../components/coverage/CoverageMapExplorer";
 import CoverageLegend from "../components/coverage/CoverageLegend";
 import CoverageTrustBadges from "../components/coverage/CoverageTrustBadges";
 import PartnersCarousel from "../components/PartnersCarousel";
-import { TOTAL_COVERED_STATES } from "../data/coverageZones";
+import { STATES_WITH_DISTRIBUTORS, TOTAL_COVERED_STATES } from "../data/coverageZones";
 
 const DISTRIBUTORS_EMAIL = "atencionacliente@igaproductos.com";
 
 const presenceBadges = [
-    { label: "Cobertura nacional", detail: "De costa a costa", icon: IoLocationSharp },
+    {
+        label: "Presencia física",
+        detail: `${STATES_WITH_DISTRIBUTORS} estados con sucursal`,
+        icon: IoLocationSharp,
+    },
     { label: "Proyección internacional", detail: "Más allá de México", icon: HiGlobeAlt },
     { label: "Calidad certificada", detail: "ISO 9001:2015", icon: FaShieldHalved },
     { label: "Red de distribuidores", detail: "Alianzas de confianza", icon: FaHandshake },
@@ -40,7 +44,7 @@ const Coverage = () => {
                 <HomeSection>
                     <SectionHeading
                         title="Nuestra presencia"
-                        subtitle="Alcance nacional e internacional con distribuidores en toda la república"
+                        subtitle={`Sucursales y cobertura de nuestra red de distribución en ${STATES_WITH_DISTRIBUTORS} estados`}
                         icon={HiGlobeAlt}
                     />
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -64,23 +68,33 @@ const Coverage = () => {
                 <HomeSection tinted>
                     <SectionHeading
                         title="Cobertura Nacional"
-                        subtitle="Conoce la zona que te corresponde y a nuestros distribuidores"
+                        subtitle="Consulta por estado las sucursales y la cobertura de nuestra red de distribución"
                         icon={IoLocationSharp}
                     />
                     <div className="w-full rounded-2xl shadow-sm border border-base-200 bg-base-100 p-2 sm:p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
                             <p className="flex items-center gap-2 text-xs sm:text-sm text-base-content/60">
                                 <IoLocationSharp className="text-primary shrink-0" aria-hidden="true" />
-                                Selecciona una zona del mapa para ver sus distribuidores
+                                Selecciona un estado del mapa para ver sus distribuidores y su cobertura
                             </p>
                             <p className="text-[10px] font-semibold uppercase tracking-widest text-base-content/45">
-                                {TOTAL_COVERED_STATES} estados · 8 zonas
+                                {TOTAL_COVERED_STATES} estados en el mapa · 8 zonas
                             </p>
                         </div>
                         <CoverageMapExplorer
                             activeZoneId={activeZoneId}
                             onActiveZoneChange={setActiveZoneId}
                         />
+                        <p className="mt-3 px-1 text-[11px] leading-relaxed text-base-content/50">
+                            <span className="font-semibold text-base-content/70">Sucursal:</span> atención
+                            física ·{" "}
+                            <span className="font-semibold text-base-content/70">Cobertura:</span>{" "}
+                            municipios atendidos sin sucursal confirmada
+                        </p>
+                        <p className="mt-1 px-1 text-[11px] leading-relaxed text-base-content/40">
+                            La información de sucursales y cobertura puede cambiar; confirma
+                            disponibilidad con cada distribuidor.
+                        </p>
                         <CoverageLegend
                             activeZoneId={activeZoneId}
                             onSelectZone={setActiveZoneId}
@@ -114,7 +128,7 @@ const Coverage = () => {
                 <HomeSection>
                     <SectionHeading
                         title="Nuestra red de socios"
-                        subtitle="Conoce a los distribuidores que llevan nuestros productos por todo el país"
+                        subtitle={`Conoce a los distribuidores que acercan nuestros productos a ${STATES_WITH_DISTRIBUTORS} estados`}
                         icon={FaHandshake}
                     />
                     <div className="animate-fade-in-up rounded-2xl border border-base-200 bg-base-100 px-3 sm:px-6 py-6 sm:py-8">

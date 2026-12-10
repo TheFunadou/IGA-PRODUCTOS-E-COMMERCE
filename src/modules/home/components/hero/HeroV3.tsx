@@ -43,6 +43,10 @@ const HeroV3Web = () => {
                         CASCOS DE SEGURIDAD <br className="hidden lg:inline" /> CERTIFICADOS PARA <br className="hidden lg:inline" /> CADA INDUSTRIA
                     </h1>
 
+                    <p className="mt-4 border-l-2 border-amber-400 pl-3 text-base font-bold leading-snug text-blue-950 sm:text-lg xl:text-xl">
+                        Protegemos el capital intelectual de las empresas
+                    </p>
+
                     <div className="mt-2 md:mt-4 text-xs sm:text-lg xl:text-xl text-white md:text-blue-950 font-bold">
                         <div className="w-full lg:w-60/100">
                             <p className="underline">Compra directamente con fabricantes mexicanos.</p>
@@ -114,6 +118,10 @@ const HeroV3Mobile = () => {
                 <h1 className="text-6xl md:text-6xl font-staatliches text-white [-webkit-text-stroke:0.10px_#172554]">
                     CASCOS DE SEGURIDAD CERTIFICADOS PARA CADA INDUSTRIA
                 </h1>
+
+                <p className="mt-3 inline-block rounded-r-md border-l-2 border-amber-400 bg-white/70 px-2 py-1 text-lg font-bold leading-snug text-blue-950 shadow-lg">
+                    Protegemos el capital intelectual de las empresas
+                </p>
 
                 <div className="mt-3 md:mt-4 text-lg text-blue-950 font-bold shadow-lg bg-white/60 rounded-md p-1">
                     <p className="underline">Compra directamente con fabricantes mexicanos.</p>
