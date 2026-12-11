@@ -1,6 +1,6 @@
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useForm, type FieldErrors } from "react-hook-form";
-import { FaMapMarkerAlt, FaShippingFast, FaUserAlt } from "react-icons/fa";
+import { FaChevronDown, FaMapMarkerAlt, FaShippingFast, FaUserAlt, FaUserPlus } from "react-icons/fa";
 import type { GuestCreateOrderFormType } from "../../customers/CustomerTypes";
 import type { CountriesPhoneCodeType } from "../../../global/GlobalTypes";
 import CountriesAreaCodesJSON from "../../../global/json/CountriesAreaCodes.json";
@@ -45,6 +45,19 @@ const GuestCheckoutAutocompleteFormV3 = ({
     );
     const [addressCountryFlag, setAddressCountryFlag] = useState<string>(`https://flagsapi.com/${addressCountry.iso2}/flat/64.png`);
 
+    const recipientDiffersFromBuyer =
+        !!guestAddress &&
+        ((guestAddress.recipientName || "").trim() !== (guestAddress.firstName || "").trim() ||
+            (guestAddress.recipientLastName || "").trim() !== (guestAddress.lastName || "").trim());
+    const [otherPersonReceives, setOtherPersonReceives] = useState(recipientDiffersFromBuyer);
+    const [showAdditionalDetails, setShowAdditionalDetails] = useState(
+        Boolean(
+            guestAddress?.aditionalNumber ||
+            guestAddress?.floor ||
+            guestAddress?.referencesOrComments
+        )
+    );
+
     const {
         register,
         handleSubmit,
@@ -85,7 +98,7 @@ const GuestCheckoutAutocompleteFormV3 = ({
     useEffect(() => {
         setCurrentCountryFlag(`https://flagsapi.com/${phoneCountry.iso2}/flat/64.png`);
         setValue("countryPhoneCode", phoneCountry.phoneCode, { shouldValidate: true, shouldDirty: true });
-    }, [phoneCountry]);
+    }, [phoneCountry, setValue]);
 
     useEffect(() => {
         setAddressCountryFlag(`https://flagsapi.com/${addressCountry.iso2}/flat/64.png`);
@@ -161,6 +174,28 @@ const GuestCheckoutAutocompleteFormV3 = ({
         if (fields.length > 0) phCheckoutFormError(fields);
     };
 
+    // Si el comprador es el destinatario, el pedido reutiliza sus datos y no
+    // obligamos a capturarlos dos veces. RHF solo valida los campos montados.
+    const submitGuestForm = (data: GuestCreateOrderFormType) => {
+        if (otherPersonReceives) {
+            onSave(data);
+            return;
+        }
+        onSave({
+            ...data,
+            recipientName: data.firstName,
+            recipientLastName: data.lastName,
+        });
+    };
+
+    // Si un detalle opcional oculto tiene error, abrimos la sección para que
+    // el mensaje sea visible y se pueda corregir.
+    useEffect(() => {
+        if (errors.aditionalNumber || errors.floor || errors.referencesOrComments) {
+            setShowAdditionalDetails(true);
+        }
+    }, [errors.aditionalNumber, errors.floor, errors.referencesOrComments]);
+
     const cpSearchable = /^\d{5}$/.test(watchedZipCode || "");
     const autocompleteReady =
         isMexico &&
@@ -201,7 +236,7 @@ const GuestCheckoutAutocompleteFormV3 = ({
         );
 
     return (
-        <form onSubmit={handleSubmit(onSave, handleInvalidSubmit)} className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit(submitGuestForm, handleInvalidSubmit)} className="flex flex-col gap-5">
             <div>
                 <div className="flex items-center gap-2 mb-3">
                     <FaUserAlt className="text-primary text-sm" />
@@ -245,39 +280,6 @@ const GuestCheckoutAutocompleteFormV3 = ({
                         />
                         {errors.email && <p className="text-error text-xs mt-1">{errors.email.message}</p>}
                     </div>
-                </div>
-            </div>
-
-            <div>
-                <div className="flex items-center gap-2 mb-3">
-                    <FaUserAlt className="text-primary text-sm" />
-                    <h3 className="text-sm font-bold text-base-content uppercase">Datos del destinatario</h3>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label className="text-xs text-base-content/60 mb-1 block">Nombre del destinatario *</label>
-                        <input
-                            {...register("recipientName", {
-                                required: "Campo requerido",
-                                pattern: { value: /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s]{2,50}$/, message: "Solo letras, 2-50 caracteres" },
-                            })}
-                            placeholder="Juan"
-                            className={inputClass(!!errors.recipientName)}
-                        />
-                        {errors.recipientName && <p className="text-error text-xs mt-1">{errors.recipientName.message}</p>}
-                    </div>
-                    <div>
-                        <label className="text-xs text-base-content/60 mb-1 block">Apellidos del destinatario *</label>
-                        <input
-                            {...register("recipientLastName", {
-                                required: "Campo requerido",
-                                pattern: { value: /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s]{2,80}$/, message: "Solo letras, 2-80 caracteres" },
-                            })}
-                            placeholder="García López"
-                            className={inputClass(!!errors.recipientLastName)}
-                        />
-                        {errors.recipientLastName && <p className="text-error text-xs mt-1">{errors.recipientLastName.message}</p>}
-                    </div>
                     <div className="sm:col-span-2">
                         <label className="text-xs text-base-content/60 mb-1 block">Teléfono de contacto *</label>
                         <div className="flex gap-2 items-center">
@@ -319,6 +321,63 @@ const GuestCheckoutAutocompleteFormV3 = ({
                     </div>
                 </div>
             </div>
+
+            <div className="rounded-xl border border-base-300 bg-base-200/60 p-3.5">
+                <label htmlFor="other-person-receives" className="flex cursor-pointer items-start gap-3">
+                    <input
+                        id="other-person-receives"
+                        type="checkbox"
+                        checked={otherPersonReceives}
+                        onChange={(event) => setOtherPersonReceives(event.target.checked)}
+                        aria-controls="guest-recipient-fields"
+                        className="checkbox checkbox-primary checkbox-sm mt-0.5 flex-shrink-0"
+                    />
+                    <span className="min-w-0">
+                        <span className="flex items-center gap-2 text-sm font-bold text-base-content">
+                            <FaUserPlus className="text-primary text-xs flex-shrink-0" />
+                            ¿Otra persona recibe?
+                        </span>
+                        <span className="mt-0.5 block text-xs text-base-content/60">
+                            Déjalo desmarcado si tú eres el destinatario. Si alguien más recibe el pedido, marca esta opción y captura sus datos.
+                        </span>
+                    </span>
+                </label>
+            </div>
+
+            {otherPersonReceives && (
+                <div id="guest-recipient-fields">
+                    <div className="flex items-center gap-2 mb-3">
+                        <FaUserAlt className="text-primary text-sm" />
+                        <h3 className="text-sm font-bold text-base-content uppercase">Datos del destinatario</h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label className="text-xs text-base-content/60 mb-1 block">Nombre del destinatario *</label>
+                            <input
+                                {...register("recipientName", {
+                                    required: "Campo requerido",
+                                    pattern: { value: /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s]{2,50}$/, message: "Solo letras, 2-50 caracteres" },
+                                })}
+                                placeholder="Nombre de quien recibe"
+                                className={inputClass(!!errors.recipientName)}
+                            />
+                            {errors.recipientName && <p className="text-error text-xs mt-1">{errors.recipientName.message}</p>}
+                        </div>
+                        <div>
+                            <label className="text-xs text-base-content/60 mb-1 block">Apellidos del destinatario *</label>
+                            <input
+                                {...register("recipientLastName", {
+                                    required: "Campo requerido",
+                                    pattern: { value: /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s]{2,80}$/, message: "Solo letras, 2-80 caracteres" },
+                                })}
+                                placeholder="Apellidos de quien recibe"
+                                className={inputClass(!!errors.recipientLastName)}
+                            />
+                            {errors.recipientLastName && <p className="text-error text-xs mt-1">{errors.recipientLastName.message}</p>}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             <div>
                 <div className="flex items-center gap-2 mb-3">
@@ -489,21 +548,53 @@ const GuestCheckoutAutocompleteFormV3 = ({
                         />
                         {errors.streetName && <p className="text-error text-xs mt-1">{errors.streetName.message}</p>}
                     </div>
-                    <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label className="text-xs text-base-content/60 mb-1 block">Número exterior *</label>
+                        <input
+                            {...register("number", {
+                                required: "Campo requerido",
+                                pattern: { value: /^[a-zA-Z0-9-]{1,10}$/, message: "Número inválido (máx. 10 caracteres)" },
+                            })}
+                            placeholder="123"
+                            className={inputClass(!!errors.number)}
+                        />
+                        {errors.number && <p className="text-error text-xs mt-1">{errors.number.message}</p>}
+                    </div>
+                </div>
+
+                <div className="mt-3 overflow-hidden rounded-xl border border-base-300 bg-base-200/50">
+                    <button
+                        type="button"
+                        onClick={() => setShowAdditionalDetails((value) => !value)}
+                        aria-expanded={showAdditionalDetails}
+                        aria-controls="guest-additional-details"
+                        className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition-colors hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+                    >
+                        <span className="min-w-0">
+                            <span className="block text-xs font-bold uppercase tracking-wide text-base-content">
+                                Detalles adicionales <span className="font-medium normal-case text-base-content/50">(opcional)</span>
+                            </span>
+                            <span className="mt-0.5 block text-[11px] leading-4 text-base-content/55">
+                                Número interior, piso y referencias para la entrega.
+                            </span>
+                        </span>
+                        <FaChevronDown
+                            aria-hidden="true"
+                            className={clsx(
+                                "shrink-0 text-xs text-base-content/60 transition-transform",
+                                showAdditionalDetails && "rotate-180"
+                            )}
+                        />
+                    </button>
+                    <div
+                        id="guest-additional-details"
+                        className={clsx(
+                            "grid-cols-1 gap-3 border-t border-base-300 p-3.5 sm:grid-cols-2",
+                            showAdditionalDetails ? "grid" : "hidden"
+                        )}
+                    >
                         <div>
-                            <label className="text-xs text-base-content/60 mb-1 block">Número exterior *</label>
-                            <input
-                                {...register("number", {
-                                    required: "Campo requerido",
-                                    pattern: { value: /^[a-zA-Z0-9-]{1,10}$/, message: "Número inválido (máx. 10 caracteres)" },
-                                })}
-                                placeholder="123"
-                                className={inputClass(!!errors.number)}
-                            />
-                            {errors.number && <p className="text-error text-xs mt-1">{errors.number.message}</p>}
-                        </div>
-                        <div>
-                            <label className="text-xs text-base-content/60 mb-1 block">Número interior <span className="text-base-content/40">(opcional)</span></label>
+                            <label className="text-xs text-base-content/60 mb-1 block">Número interior</label>
                             <input
                                 {...register("aditionalNumber", {
                                     pattern: { value: /^[a-zA-Z0-9-]{0,10}$/, message: "Número inválido" },
@@ -515,7 +606,7 @@ const GuestCheckoutAutocompleteFormV3 = ({
                             {errors.aditionalNumber && <p className="text-error text-xs mt-1">{errors.aditionalNumber.message}</p>}
                         </div>
                         <div>
-                            <label className="text-xs text-base-content/60 mb-1 block">Piso <span className="text-base-content/40">(opcional)</span></label>
+                            <label className="text-xs text-base-content/60 mb-1 block">Piso</label>
                             <input
                                 {...register("floor", {
                                     pattern: { value: /^[a-zA-Z0-9\-\s]{0,10}$/, message: "Piso inválido" },
@@ -526,18 +617,18 @@ const GuestCheckoutAutocompleteFormV3 = ({
                             />
                             {errors.floor && <p className="text-error text-xs mt-1">{errors.floor.message}</p>}
                         </div>
-                    </div>
-                    <div className="sm:col-span-2">
-                        <label className="text-xs text-base-content/60 mb-1 block">Referencias o comentarios <span className="text-base-content/40">(opcional)</span></label>
-                        <input
-                            {...register("referencesOrComments", {
-                                maxLength: { value: 255, message: "Máximo 255 caracteres" },
-                                setValueAs: (value) => value === "" ? undefined : value,
-                            })}
-                            placeholder="Entre calles Reforma y Morelos, casa azul"
-                            className={inputClass(!!errors.referencesOrComments)}
-                        />
-                        {errors.referencesOrComments && <p className="text-error text-xs mt-1">{errors.referencesOrComments.message}</p>}
+                        <div className="sm:col-span-2">
+                            <label className="text-xs text-base-content/60 mb-1 block">Referencias o comentarios</label>
+                            <input
+                                {...register("referencesOrComments", {
+                                    maxLength: { value: 255, message: "Máximo 255 caracteres" },
+                                    setValueAs: (value) => value === "" ? undefined : value,
+                                })}
+                                placeholder="Entre calles Reforma y Morelos, casa azul"
+                                className={inputClass(!!errors.referencesOrComments)}
+                            />
+                            {errors.referencesOrComments && <p className="text-error text-xs mt-1">{errors.referencesOrComments.message}</p>}
+                        </div>
                     </div>
                 </div>
             </div>

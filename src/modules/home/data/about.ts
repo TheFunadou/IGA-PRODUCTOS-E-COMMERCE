@@ -6,9 +6,7 @@ import {
     FaAward,
     FaCalendarDays,
     FaFlag,
-    FaGears,
     FaHelmetSafety,
-    FaIndustry,
     FaShieldHalved,
     FaTruckFast,
 } from "react-icons/fa6";
@@ -165,28 +163,6 @@ export interface ServicePillar {
 
 export const servicePillars: readonly ServicePillar[] = [
     {
-        title: "Maquila de inyección",
-        intro: "Experiencia, equipo y maquinaria para transformar termoplásticos y resinas de ingeniería.",
-        items: [
-            "Servicio de maquila de inyección en plásticos.",
-            "Procesamiento de materiales termoplásticos y resinas de ingeniería.",
-        ],
-        icon: FaIndustry,
-    },
-    {
-        title: "Capacidad instalada",
-        intro: "Maquinaria y equipo periférico para acompañar tu producción.",
-        items: [
-            "Máquinas de inyección de 35 a 320 toneladas de cierre.",
-            "Equipo periférico para proceso y control: deshidratadores, cargadores de material, termorreguladores y enfriamiento.",
-        ],
-        icon: FaGears,
-        stat: {
-            value: "35–320 t",
-            label: "Capacidad de cierre",
-        },
-    },
-    {
         title: "Calidad e innovación",
         intro: "Productos marca IGA con respaldo de calidad y mejora continua.",
         items: [
@@ -300,16 +276,9 @@ export const aboutSections: readonly AboutSectionLink[] = [
     { id: "ubicacion", label: "Ubicación" },
 ];
 
-/** Datos de contacto tomados de Contact.tsx para no duplicar la fuente visual. */
-export const contactDetails = {
-    phoneDisplay: "+52 921 196 3246",
-    phoneHref: "tel:+529211963246",
-    email: "atencionaclientes@igaproductos.com",
-    emailHref: "mailto:atencionaclientes@igaproductos.com",
-} as const;
-
-export const MAPS_EMBED_URL =
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3792.2144464596627!2d-94.45448402407892!3d18.10788558164854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85e98343453e5afd%3A0x22e09f3a6b82a914!2sIga%20Productos!5e0!3m2!1ses-419!2smx!4v1787605846475!5m2!1ses-419!2smx";
-
-export const MAPS_DIRECTIONS_URL =
-    "https://www.google.com/maps/dir/?api=1&destination=18.10788558164854,-94.45448402407892";
+/** Reexporta la fuente única para que FindUs y el resto de About no cambien. */
+export {
+    contactDetails,
+    MAPS_EMBED_URL,
+    MAPS_DIRECTIONS_URL,
+} from "./contact";

@@ -88,12 +88,18 @@ const OrderSummary = ({
                             type="button"
                             onClick={onOpenAddress}
                             aria-label={isAuth ? "Seleccionar dirección de envío" : "Rellenar formulario de invitado"}
-                            className="text-xs text-base-content italic bg-warning/50 px-2 rounded-xl cursor-pointer hover:bg-warning/80 transition-colors"
+                            className={`text-xs px-2.5 py-1 rounded-lg cursor-pointer transition-colors font-bold shadow-sm ${
+                                isAuth
+                                    ? "bg-warning/40 text-base-content hover:bg-warning/60"
+                                    : "bg-warning text-warning-content hover:bg-warning/90"
+                            }`}
                         >
                             {isAuth ? "Seleccionar dirección de envío" : "Rellenar formulario de invitado"}
                         </button>
                     ) : (
-                        <span className="text-xs text-base-content italic bg-warning/50 px-2 rounded-xl">{isAuth ? "Seleccionar dirección de envío" : "Rellenar formulario de envío"}</span>
+                        <span className={`text-xs px-2.5 py-1 rounded-lg font-bold ${isAuth ? "bg-warning/40 text-base-content" : "bg-warning text-warning-content"}`}>
+                            {isAuth ? "Seleccionar dirección de envío" : "Rellenar formulario de envío"}
+                        </span>
                     )}
                 </div>
                 <div className="flex items-center justify-between text-sm gap-2">

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import { FaAward, FaLandmark } from "react-icons/fa6";
-import { MdPrecisionManufacturing } from "react-icons/md";
+import { FaAward, FaHeadset, FaLandmark } from "react-icons/fa6";
 import { IoLocationSharp } from "react-icons/io5";
 import { SectionHeading } from "./shared";
 import AboutHero from "../components/about/AboutHero";
@@ -46,8 +45,8 @@ const AboutIGA = () => {
                 <AboutSection id="servicios">
                     <SectionHeading
                         title="Servicios al Cliente"
-                        subtitle="Maquila, capacidad, calidad y acompañamiento para tu operación"
-                        icon={MdPrecisionManufacturing}
+                        subtitle="Calidad, logística y acompañamiento para tu operación"
+                        icon={FaHeadset}
                     />
                     <ServicesGrid />
                 </AboutSection>

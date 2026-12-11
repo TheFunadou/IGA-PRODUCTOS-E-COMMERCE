@@ -164,10 +164,10 @@ const AddressSection = ({
                     <button
                         type="button"
                         onClick={() => setShowGuestForm(true)}
-                        className="btn btn-ghost btn-sm border border-base-300 hover:bg-base-200 gap-2 text-base-content/60 w-full"
+                        className="btn btn-warning btn-sm sm:btn-md min-h-11 w-full gap-2 font-bold shadow-sm transition-shadow hover:shadow-md"
                     >
                         <FaUserAlt className="text-xs" />
-                        Continuar como invitado y rellenar formulario de envio
+                        Continuar como invitado y rellenar formulario de envío
                     </button>
                 </div>
             </div>
@@ -192,7 +192,7 @@ const AddressSection = ({
                 </div>
                 <div className="p-4 sm:p-5 flex flex-col gap-2">
                     <p className="text-base font-extrabold text-base-content break-words">
-                        {guestAddressForm.firstName} {guestAddressForm.lastName}
+                        {guestAddressForm.recipientName || guestAddressForm.firstName} {guestAddressForm.recipientLastName || guestAddressForm.lastName}
                     </p>
                     <p className="text-sm text-base-content/70 break-words">{guestAddressForm.email}</p>
                     <p className="text-sm text-base-content/60 leading-relaxed break-words">
